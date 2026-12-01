@@ -5,4 +5,4 @@
 /yshop-crm/target/
 /yshop-crm-vue/node_modules
 /crmdoc/
-
+/.codex/auth.json
