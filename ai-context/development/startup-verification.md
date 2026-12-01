@@ -1,8 +1,8 @@
 # 启动验证报告
 
-> 验证日期：2026-11-15
-> 验证范围：MySQL 数据库、Redis 缓存、配置一致性
-> 验证方式：实际操作验证
+> 原数据库与 Redis 验证日期：2026-11-15；后端构建及运行验证日期：2026-12-01
+> 验证范围：MySQL 数据库、Redis 缓存、Maven 构建、Spring Boot 启动、HTTP 接口文档
+> 验证方式：学习者实际操作并反馈命令输出；jar 文件由 AI 只读检查存在性与大小
 
 ---
 
@@ -15,7 +15,7 @@
 | MySQL 版本 | 8.0.45 Community Server | 8.0.x | ✅ |
 | MySQL 服务 | MySQL80 - Running | Running | ✅ |
 | 连接地址 | 127.0.0.1:3306 | 127.0.0.1:3306 | ✅ |
-| Root 密码 | mysql1234（与 application-local.yaml 一致） | 与实际配置一致 | ✅ 已修改 |
+| 凭据 | 已在本机配置（不记录具体值） | 本地客户端连接成功 | ✅ |
 
 ### 1.2 数据库配置
 
@@ -53,7 +53,7 @@
 |--------|----------------------|----------|------|
 | URL | jdbc:mysql://127.0.0.1:3306/yshop-crm-open-source | 127.0.0.1:3306 | ✅ |
 | Username | root | root | ✅ |
-| Password | mysql1234 | mysql1234 | ✅ 已修改 |
+| Password | 已配置（不记录具体值） | `SELECT 1` 返回 1 | ✅ |
 | serverTimezone | Asia/Shanghai | SYSTEM（中国标准时间） | ✅ |
 
 ## 2. Redis 验证
@@ -94,11 +94,44 @@
 
 > 所有连接参数均通过实际操作验证，非仅基于配置推断。
 
-## 4. 待验证（运行时）
+## 5. 后端构建与启动验证（2026-12-01）
 
-以下项需要在后端启动后进一步验证：
-1. 数据库连接字符串中 `allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true` 参数在 MySQL 8.0.45 上的实际表现
-2. Druid 连接池初始化是否成功
-3. Redisson 客户端连接 Redis 是否正常
-4. Quartz JDBC 表（QRTZ_*）是否能正常使用
-5. 多数据源主从切换是否正常
+### 5.1 工具链与构建
+
+| 项目 | 实际结果 | 状态 |
+|------|----------|------|
+| Java CLI | 17.0.12 | ✅ |
+| Maven CLI | 3.9.11；Maven 使用 Java 17.0.12 | ✅ |
+| Maven 有效 `maven.compiler.source` | `17` | ✅ |
+| Reactor 检查 | `mvn -pl yshop-server -am validate`，41 个项目，`BUILD SUCCESS` | ✅ |
+| 完整构建 | `mvn clean install package "-Dmaven.test.skip=true"`，学习者反馈 `BUILD SUCCESS` | ✅ |
+| 可执行 jar | `yshop-crm/yshop-server/target/yshop-server.jar`，191,927,624 字节 | ✅ 存在性由 AI 只读检查 |
+
+### 5.2 运行与 HTTP
+
+启动目录：`D:\workspace\yshop-oa-crm\yshop-crm\yshop-server\target`
+
+```powershell
+java -jar .\yshop-server.jar --spring.profiles.active=local
+```
+
+| 项目 | 实际结果 | 状态 |
+|------|----------|------|
+| Spring Profile | `local`（显式命令行参数） | ✅ |
+| Tomcat | HTTP 端口 `48081` | ✅ 启动日志确认 |
+| Spring Boot | `YshopServerApplication` 启动成功，约 31.8 秒 | ✅ 启动日志确认 |
+| Redis Stream / Quartz | 监听器已注册，Quartz Scheduler 已启动 | ✅ 启动日志确认 |
+| Swagger UI | `http://localhost:48081/swagger-ui`，页面打开且 HTTP 状态码 200 | ✅ |
+| MySQL 连通 | MySQL CLI 执行 `SELECT 1 AS db_connection` 返回 1 | ✅ |
+| Redis 连通 | `docker exec yshop-redis redis-cli PING` 返回 `PONG` | ✅ |
+| 文件存储目录 | 学习者反馈设置为 `D:/workspace/yshop-data/file/` 并已创建；本报告未在学习者机器独立检查目录 | 学习者反馈 |
+
+以上结果由学习者执行并反馈，jar 文件信息为 AI 只读检查结果。数据库凭据、API 密钥不记录于本报告。
+
+## 6. 尚未覆盖的运行期场景
+
+- 当前启动已通过数据库 `SELECT 1`、Redis `PING`、Spring Boot 启动日志及 Swagger UI HTTP 200 验证。
+- Druid、Redisson 的独立连接池/客户端诊断信息未单独检查；应用成功启动及 HTTP 可访问并不能替代专项诊断。
+- Quartz Scheduler 启动成功，但具体业务定时任务效果未验证。
+- 多数据源主从切换、支付回调、前端登录和其它业务接口未验证。
+- 构建命令显式跳过测试；本次未运行测试。

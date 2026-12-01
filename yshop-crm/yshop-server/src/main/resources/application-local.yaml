@@ -209,7 +209,7 @@ yshop:
     enable: false
   demo: false # 关闭演示模式
   tencent-lbs-key: TVDBZ-TDILD-4ON4B-PFDZA-RNLKH-VVF6E # QQ 地图的密钥 https://lbs.qq.com/service/staticV2/staticGuide/staticDoc
-  file-path: /Users/hupeng/drink/file/
+  file-path: D:/workspace/yshop-data/file/
   h5: http://localhost:80
 
 justauth:

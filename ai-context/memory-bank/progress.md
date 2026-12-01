@@ -41,7 +41,7 @@
   - ✅ `redis-cli CONFIG GET requirepass` → 空（无密码）
   - ✅ `redis-cli SELECT 0` → OK
 - **配置验证**：
-  - ✅ `application-local.yaml` MySQL password 已更新
+  - ✅ `application-local.yaml` 本地 MySQL 凭据已配置（不记录具体值）
   - ✅ `application-local.yaml` Redis 配置与环境一致（host=127.0.0.1:6379, db=0）
 
 ### Phase 3: 数据库与 Redis 初始化（已完成 ✅ 2026-11-15）
@@ -49,7 +49,7 @@
 - ✅ 数据库 `yshop-crm-open-source` 已存在，90 张表（含 16 张 CRM 业务表）
 - ✅ 全量 SQL 已导入 — 表结构与示例数据就绪
 - ✅ 增量索引已执行 — 7 张 CRM 表共 13 个组合索引
-- ✅ `application-local.yaml` MySQL password 已从 `root` 改为实际密码 `mysql1234`
+- ✅ `application-local.yaml` 本地 MySQL 凭据已配置；具体值不记录在知识库中
 - ✅ Redis 6.2.24 已通过 Docker 启动（容器 `yshop-redis`）
 - ✅ Redis 连接验证 — PING → PONG，端口 6379，无密码
 - ✅ Spring Boot 配置一致性确认 — MySQL 和 Redis 连接参数与环境一致
@@ -57,6 +57,18 @@
 未完成事项：
 - 运行期行为（支付回调、定时任务执行结果等）尚未验证
 - 部分前端页面后缀带 `2`、`3` 的页面是否仍在菜单中使用，待验证
-- 后续任务：Maven 编译 → 启动后端 → 启动前端 → 登录验证
+- 后续任务：启动前端 → 登录验证
+
+### Phase 4: 后端构建与启动（已完成 ✅ 2026-12-01）
+- ✅ Java 17.0.12；Maven 3.9.11，Maven 使用 Java 17.0.12
+- ✅ `mvn help:evaluate -Dexpression=maven.compiler.source` 输出 `17`
+- ✅ `mvn -pl yshop-server -am validate`：41 个 reactor 项目成功
+- ✅ `mvn clean install package "-Dmaven.test.skip=true"`：`BUILD SUCCESS`
+- ✅ 生成 `yshop-server/target/yshop-server.jar`；191,927,624 字节
+- ✅ MySQL `SELECT 1 AS db_connection` 返回 1；Redis `PING` 返回 `PONG`
+- ✅ 使用 `java -jar .\yshop-server.jar --spring.profiles.active=local` 启动成功
+- ✅ Tomcat 监听 HTTP 48081；Swagger UI `/swagger-ui` HTTP 状态码 200
+- ✅ 学习者反馈 Windows 文件目录为 `D:/workspace/yshop-data/file/` 且目录已创建
+- ⚠️ 构建跳过测试；前端登录流程和其它业务接口尚未验证
 
 更新频率：阶段性更新

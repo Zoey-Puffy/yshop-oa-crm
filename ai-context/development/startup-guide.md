@@ -58,17 +58,25 @@
 - `wx.mp.*`、`wx.miniapp.*`（微信配置，本地开发可使用自己的测试号）
 - `justauth.type.*`（钉钉、企业微信、小程序、公众号的 OAuth 配置）
 - `yshop.pay.order-notify-url`、`refund-notify-url`（支付回调地址，需公网可访问，本地通常使用内网穿透）
-- `yshop.file-path`（文件与二维码保存目录；**`application-local.yaml` 中为 macOS 路径**，Windows 环境需修改）
+- `yshop.file-path`（文件与二维码保存目录；Windows 本机已设为 `D:/workspace/yshop-data/file/`，目录由学习者创建）
 - `yshop.tencent-lbs-key`（地图服务密钥，属于第三方密钥）
 
-> **已修改**：`application-local.yaml` 中 MySQL `password` 已从 `root` 改为实际密码。
-> **Redis 配置不需修改**：host=127.0.0.1、port=6379、database=0、无密码，与运行环境一致。
+> **已配置并验证**：本地 MySQL 凭据可连接目标数据库；具体凭据不记录在知识库中。
+> **Redis 配置不需修改**：host=127.0.0.1、port=6379、database=0、无密码，与运行环境一致；Task 4 实测 `PING` 返回 `PONG`。
 
 > ⚠ 以上配置文件中已存在数据库、微信、钉钉、企业微信、地图等密钥。**不要把真实密钥提交到版本库**，建议通过本地未跟踪的配置或环境变量覆盖。
 
-### 2.3 编译（已确认）
+### 2.3 编译（2026-12-01 实测成功）
 
-在工程根目录 `yshop-crm/` 执行（README 给出的命令）：
+在工程根目录 `yshop-crm/` 执行：
+
+```powershell
+mvn clean install package "-Dmaven.test.skip=true"
+```
+
+`clean` 清除旧构建产物，`install` 按 Maven reactor 顺序构建并安装模块到本地仓库，`package` 打包；`-Dmaven.test.skip=true` 跳过测试执行及测试编译。成功时应得到 `yshop-server/target/yshop-server.jar`。
+
+Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am validate` 识别 41 个 reactor 项目并成功；上述构建反馈 `BUILD SUCCESS`。产物存在，大小 191,927,624 字节（约 183 MiB）。
 
 
 ### 2.5 Docker 部署（文件已确认，未实际执行）
@@ -115,7 +123,7 @@ pnpm install
 
 ## 4. 启动后验证
 
-1. 后端：访问 `http://localhost:48081/swagger-ui`，能看到接口文档即说明后端启动成功（`application-local.yaml` 端口 `48081`）。
+1. 后端：访问 `http://localhost:48081/swagger-ui`，能看到接口文档即说明后端启动成功（`application-local.yaml` 端口 `48081`）。Task 4 实测 HTTP 状态码 `200`，页面成功打开（2026-12-01）。
 2. 前端：访问 `http://localhost:80`（`.env` 中 `VITE_PORT=80`），登录后能加载菜单即说明前后端连通。
 3. 验证码：`application-local.yaml` 中 `yshop.captcha.enable: false`（本地关闭），而前端 `.env.local` 中 `VITE_APP_CAPTCHA_ENABLE=true`。两者是否影响登录流程，**待验证**（以实际登录页为准）。
 
@@ -157,20 +165,21 @@ npm run dev
 | `pnpm ts:check` | `vue-tsc --noEmit` 类型检查 |
 | `pnpm lint:eslint` | `eslint --fix --ext .js,.ts,.vue ./src` |
 
-```bash
-mvn clean install package '-Dmaven.test.skip=true'
-```
-
 - 父 POM 使用 `flatten-maven-plugin` 统一 `revision`（当前 `2.1.3`），`install` 会将各子模块安装到本地仓库，启动 `yshop-server` 前需保证依赖模块已安装。
 - 父 POM 配置了 `huaweicloud`、`aliyunmaven` 两个 Maven 镜像仓库（见 `yshop-crm/pom.xml`）。
 - 注解处理器 `spring-boot-configuration-processor`、`lombok`、`mapstruct-processor` 已在父 POM 的 `annotationProcessorPaths` 中配置。
 
-### 2.4 启动（已确认）
+### 2.4 启动（2026-12-01 实测成功）
 
 入口类：`co.yixiang.yshop.server.YshopServerApplication`（`yshop-crm/yshop-server/src/main/java/co/yixiang/yshop/server/`）。
 
 - IDEA：直接运行 `YshopServerApplication`，并确认 Active profiles 为 `local` 或 `dev`。
-- 命令行：在 `yshop-crm/yshop-server/target/` 下执行 `java -jar yshop-server.jar --spring.profiles.active=local`（jar 名称由 `<finalName>yshop-server</finalName>` 决定）。
+- PowerShell 命令行：
+  ```powershell
+  Set-Location 'D:\workspace\yshop-oa-crm\yshop-crm\yshop-server\target'
+  java -jar .\yshop-server.jar --spring.profiles.active=local
+  ```
+  jar 名称由 `<finalName>yshop-server</finalName>` 决定。Task 4 使用 `local` Profile 实测启动成功，Tomcat 监听 HTTP 48081，Spring Boot 日志报告启动成功（2026-12-01）。保持前台窗口打开以查看日志。
 - 启动后访问（路径均来自配置）：
   - 接口文档（Swagger / Knife4j）：`/swagger-ui`，OpenAPI JSON 为 `/v3/api-docs`。
   - Druid 监控：`/druid/*`（`stat-view-servlet` 已启用）。

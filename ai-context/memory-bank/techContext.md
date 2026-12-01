@@ -58,7 +58,18 @@
 
 | 文件 | 修改内容 | 原因 |
 |------|----------|------|
-| `application-local.yaml` L51, L56 | MySQL password: `root` → `mysql1234` | 实际 MySQL root 密码不是 `root` |
+| `application-local.yaml` | 本机 MySQL 凭据已配置并通过 `SELECT 1` 连接验证；具体值不记录 | 凭据需匹配本机 MySQL |
+| `application-local.yaml` | Windows 文件目录设为 `D:/workspace/yshop-data/file/`；学习者反馈目录已创建 | 原路径为 macOS 格式 |
+
+## 后端启动验证（2026-12-01）
+
+- Java CLI：17.0.12；Maven：3.9.11，Maven 使用 Java 17.0.12。
+- Maven 有效 compiler source 为 17；`mvn -pl yshop-server -am validate` 识别 41 个 reactor 项目并成功。
+- `mvn clean install package "-Dmaven.test.skip=true"`：学习者反馈 `BUILD SUCCESS`。
+- 可执行包：`yshop-crm/yshop-server/target/yshop-server.jar`，191,927,624 字节（AI 只读检查确认存在）。
+- 启动命令：`java -jar .\\yshop-server.jar --spring.profiles.active=local`（工作目录 `yshop-crm/yshop-server/target`）。
+- Spring Boot 使用 `local` Profile 启动成功，Tomcat HTTP 监听 48081；Swagger UI `/swagger-ui` 实测 HTTP 200。
+- 本次 MySQL `SELECT 1` 返回 1；Redis `PING` 返回 `PONG`。
 
 ## 架构决策记录
 
