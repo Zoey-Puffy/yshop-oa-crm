@@ -2,23 +2,20 @@
 
 ## 1. Purpose
 
-Maintain a persistent record of meaningful development tasks to support project traceability, knowledge accumulation, and future AI-assisted development.
+Maintain a persistent record of Cline sessions to support project traceability, knowledge accumulation, and future AI-assisted development.
 
 ## 2. When to Create Logs
 
-After completing a meaningful development task, create a Markdown log in:
+After every Cline session finishes, create a Markdown log in:
 
 `ai-context/session-logs/`
 
-Examples of tasks that should be logged:
-- Project structure or architecture analysis
-- Backend or frontend feature development
-- Database configuration or schema changes
-- API implementation and testing
-- Bug investigation and resolution
-- Environment setup and troubleshooting
+Every completed Cline session must have a corresponding session log, regardless of task size or complexity.
 
-Do not create a log for trivial questions, simple explanations, or tasks without meaningful project work.
+- Create the log after the current session's work has finished.
+- Do not skip logging because the task is small or involves only analysis or configuration.
+- If no meaningful project changes were made, briefly record the session objective, conclusions, and completion status.
+- Do not create duplicate logs for the same session.
 
 ## 3. File Naming
 
@@ -59,6 +56,7 @@ Each log should contain:
 - Recommended next steps.
 
 ### 7. Completion Status
+
 Clearly classify items as:
 - Completed
 - Partially completed
@@ -82,7 +80,7 @@ Session logs are historical records, not replacements for maintained project doc
 When a task changes important project knowledge, architecture, development procedures, or technical decisions:
 
 - Update the relevant documentation under `ai-context/` when appropriate.
-- Keep session logs focused on what happened during the current task.
+- Keep session logs focused on what happened during the current session.
 - Do not duplicate entire existing documentation files into session logs.
 
 ## 7. Final Response
