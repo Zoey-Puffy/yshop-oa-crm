@@ -465,7 +465,9 @@ Docker → Redis 6（yshop-redis 容器）
 
 ---
 
-## 11. 后续任务规划（Task 2～6）
+## 11. 后续任务规划（历史编号）
+
+> 本节保留方案制定时的 Task 编号，属于历史规划。当前任务编号以 `memory-bank/activeContext.md` 和 `memory-bank/progress.md` 为准；按当前安排，Task 0～Task 4 已完成，Task 5 为启动并验证 Vue 前端，尚未开始。本节的旧 Task 5/6 不代表当前任务状态。
 
 ### Task 2：安装缺失软件并配置环境
 

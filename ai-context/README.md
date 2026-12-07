@@ -1,50 +1,101 @@
-# YShop CRM 项目 AI 知识库（入口）
+# YShop CRM 项目知识库导航
 
-> 本目录是 YShop CRM 项目的 AI 辅助开发知识库索引。所有内容基于源码与配置分析生成，无法从源码确认的内容统一标注为「待验证」。
-> 分析基准：工作区 `d:\workspace\yshop-oa-crm`，后端版本 `2.1.3`。
+> 本文件用于导航和定位知识，不替代各专题文档。项目事实以源码、配置和有依据的实际验证记录为准；推断、待验证事项及学习者反馈应明确标注。
 
-## 一、使用方式
+## 项目简介
 
-1. 开始任务前先阅读本文件，按下方索引选择相关文档。
-2. 文档中的源码路径用于定向读取，不要为了了解项目而全量扫描仓库。
-3. 若文档与源码不一致，以源码为准，并更新对应文档。
-4. 本知识库不包含任何密钥、密码、Token，相关配置只记录位置，不记录值。
+YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。CRM 后端位于 `yshop-crm/yshop-module-crm/`，前端位于 `yshop-crm-vue/`，本知识库重点覆盖 CRM 业务和本地启动流程。整体技术栈、模块关系及架构细节见下方概览文档。
 
-## 二、文档索引
+## 当前启动状态
 
-| 文档 | 内容 |
+- Task 0～Task 4：按当前任务约定已完成；后端构建、启动及 Swagger 访问有 2026-12-01 验证记录。
+- Task 5：启动并验证 Vue 前端，尚未开始。
+- 前端启动及前后端登录联调尚未验证。历史启动计划曾使用不同的 Task 编号，详见 [启动方案](development/startup-plan.md)；历史记录保留其原始编号。
+
+## 文档索引
+
+### 项目概览与架构
+
+| 文档 | 用途 |
 |------|------|
-| [01-project-overview.md](01-project-overview.md) | 项目概览：定位、技术栈、版本、业务范围 |
-| [02-project-structure.md](02-project-structure.md) | 目录结构、模块划分、核心文件路径 |
-| [03-architecture.md](03-architecture.md) | 系统架构、分层、认证鉴权、多租户、异步任务 |
-| [backend/module-list.md](backend/module-list.md) | 后端模块清单（Maven 模块与 CRM 业务包） |
-| [backend/api-inventory.md](backend/api-inventory.md) | 后端 CRM 接口清单（路径、方法、Controller、Service） |
-| [backend/database-tables.md](backend/database-tables.md) | CRM 数据库表与实体索引、关联关系 |
-| [backend/core-business-flow.md](backend/core-business-flow.md) | 线索、客户、商机、合同、回款、发票、审批、支付流程 |
-| [frontend/module-list.md](frontend/module-list.md) | 前端模块清单（views、api、路由、权限） |
-| [frontend/page-api-mapping.md](frontend/page-api-mapping.md) | 页面与接口对应关系、前后端不一致项 |
-| [testing/existing-tests.md](testing/existing-tests.md) | 已有测试情况、测试框架与规范 |
-| [development/startup-guide.md](development/startup-guide.md) | 本地启动方式（后端、前端、依赖服务） |
+| [01-project-overview.md](01-project-overview.md) | 项目基本信息、技术栈、业务范围及待确认事项；了解项目时优先阅读 |
+| [02-project-structure.md](02-project-structure.md) | 仓库目录、后端模块、前端入口与源码定位路径 |
+| [03-architecture.md](03-architecture.md) | 前后端架构、认证鉴权、多租户、数据访问、异步任务及配置关系 |
 
-## 三、关键入口速查
+### 后端开发知识
 
-| 需求 | 优先查看 |
-|------|----------|
-| 新增/修改 CRM 接口 | `yshop-crm/yshop-module-crm/yshop-module-crm-biz/src/main/java/co/yixiang/yshop/module/crm/controller/admin/` |
-| 修改 CRM 业务逻辑 | `.../module/crm/service/` 下对应子包的 `*ServiceImpl.java` |
-| 修改 CRM 数据访问 | `.../module/crm/dal/mysql/` 与 `.../dal/dataobject/` |
-| 修改 CRM 枚举/错误码 | `yshop-crm/yshop-module-crm/yshop-module-crm-api/src/main/java/co/yixiang/yshop/module/crm/enums/` |
-| 修改前端 CRM 页面 | `yshop-crm-vue/src/views/crm/` |
-| 修改前端 CRM API 调用 | `yshop-crm-vue/src/api/crm/` |
-| 数据库结构 | `yshop-crm/sql/yshop-crm-open-source.sql`，增量脚本在 `yshop-crm/sql/migration/` |
+| 文档 | 用途 |
+|------|------|
+| [backend/module-list.md](backend/module-list.md) | Maven 模块和 CRM 业务包索引；新增或定位后端业务时阅读 |
+| [backend/api-inventory.md](backend/api-inventory.md) | CRM Controller 接口及前后端接口差异；修改接口时阅读 |
+| [backend/database-tables.md](backend/database-tables.md) | CRM 数据表、实体、逻辑关联及字段注意事项；修改持久化逻辑时阅读 |
+| [backend/core-business-flow.md](backend/core-business-flow.md) | 线索、客户、合同、审批、回款、发票等业务流程；修改业务规则时阅读 |
 
-## 四、已有规则与记忆文件（只读参考）
+### 前端开发知识
 
-- 根目录 `.clinerules/`：全局与后端开发规则（`00-global.md`、`01-backend.md`）。
-- 根目录 `ai-context/memory-bank/`：开发记忆文件（`activeContext.md`、`decisions.md`、`progress.md`），当前内容基本为空模板，待项目组补充。
+| 文档 | 用途 |
+|------|------|
+| [frontend/module-list.md](frontend/module-list.md) | 前端结构、路由生成、菜单与权限、CRM 页面状态 |
+| [frontend/page-api-mapping.md](frontend/page-api-mapping.md) | 页面、API 方法与后端接口映射；修改页面或调用时阅读 |
 
-## 五、本次分析范围与限制
+### 环境配置、启动与验证
 
-- 本次为「只读分析 + 文档创建」，未修改任何业务源码。
-- 分析重点是 CRM 业务模块（`yshop-module-crm`）及其依赖的前端页面。其它模块（system、infra、mall、pay、mp、message）仅记录与 CRM 的依赖关系，未逐一分析。
-- 运行期行为（如真实数据、定时任务执行结果、支付回调联调结果）未验证，相关内容标注为「待验证」。
+| 文档 | 用途 |
+|------|------|
+| [development/startup-guide.md](development/startup-guide.md) | 本地后端与前端实际操作指导；执行启动步骤前阅读，逐步核对验证状态 |
+| [development/startup-verification.md](development/startup-verification.md) | 已执行的环境、数据库、Redis、后端构建启动命令及验证依据；区分验证人和证据 |
+| [development/startup-plan.md](development/startup-plan.md) | 启动环境方案及历史任务规划；其中旧任务编号不代表当前 Task 编号 |
+| [development/startup-audit.md](development/startup-audit.md) | 基于源码与配置的启动环境静态审计；不是运行验证报告，部分建议需结合后续实测复核 |
+
+### 测试与验证
+
+| 文档 | 用途 |
+|------|------|
+| [testing/existing-tests.md](testing/existing-tests.md) | 后端现有测试、测试基类和规范，以及前端检查方式；编写测试前阅读 |
+
+### 开发规范、决策与会话记录
+
+| 文档 | 用途 |
+|------|------|
+| [../.clinerules/00-global.md](../.clinerules/00-global.md) | 全局开发、教学协作、权限及知识库维护规则 |
+| [../.clinerules/01-backend.md](../.clinerules/01-backend.md) | Java、XML、Maven 后端开发规则 |
+| [../.clinerules/02-session-logging.md](../.clinerules/02-session-logging.md) | Cline 会话记录格式、内容与归档规则；实际路径为项目根目录 `.clinerules/02-session-logging.md` |
+| [memory-bank/decisions.md](memory-bank/decisions.md) | 技术决策、问题记录和特殊实现原因；当前仍为空模板，后续有决策时填写 |
+
+### 当前任务进度与长期上下文
+
+| 文档 | 用途 |
+|------|------|
+| [memory-bank/activeContext.md](memory-bank/activeContext.md) | 当前阶段、已完成事项和下一步工作；快速了解当前状态 |
+| [memory-bank/progress.md](memory-bank/progress.md) | 阶段性进度和已完成任务记录 |
+| [memory-bank/techContext.md](memory-bank/techContext.md) | 已记录的工具版本、环境和技术上下文；环境状态应注意验证日期 |
+| [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | 后端启动指导过程的历史记录；保留当时的 Task 编号和操作证据 |
+| [session-logs/2026-12-07-知识库规则审计.md](session-logs/2026-12-07-知识库规则审计.md) | 本次知识库与规则审计记录 |
+
+## 按任务选择阅读顺序
+
+| 任务类型 | 建议优先阅读 |
+|----------|--------------|
+| 初次了解项目或架构 | 本 README、`01-project-overview.md`、`02-project-structure.md`、`03-architecture.md` |
+| 修改后端接口或业务 | `backend/module-list.md`、`backend/api-inventory.md`，再按需阅读 `backend/core-business-flow.md` 与 `backend/database-tables.md` |
+| 修改前端页面或 API 调用 | `frontend/module-list.md`、`frontend/page-api-mapping.md`，必要时对照 `backend/api-inventory.md` |
+| 启动或验证项目 | `memory-bank/activeContext.md`、`development/startup-guide.md`、`development/startup-verification.md`；方案或环境静态问题另查 `startup-plan.md`、`startup-audit.md` |
+| 编写后端测试 | `testing/existing-tests.md`，并查看相关模块实现 |
+| 理解开发过程、当前决策 | `memory-bank/progress.md`、`memory-bank/decisions.md`、相关 Session Log |
+
+## 文档职责与维护
+
+- README：负责导航、索引、适用场景和重要状态，不复制专题文档中的详细技术内容。
+- `startup-guide.md`：负责如何操作；`startup-verification.md`：负责实际命令、证据、验证者与验证状态；`startup-audit.md` 和 `startup-plan.md` 分别记录静态审计与方案，不应当作已执行证据。
+- memory-bank：维护当前状态、阶段进度、技术上下文和重要决策；Session Log 记录每次会话实际过程及结果。
+- 在知识库文件新增、删除、移动、重命名或内容变化后，定向检查并同步本 README 的路径、用途和状态；若项目进度变化，同步更新相关 memory-bank 文档。
+- 每次会话结束时生成 Session Log，并判断是否需更新相关知识文档；无需每次全量扫描。
+- 后端/前端启动验证、前后端联调或整体启动流程等重要阶段结束时进行完整审计；平时建议每完成 5～10 个任务或每月轻量复查一次，采用先到者即可。
+- 所有结论应标明证据与状态。源码/配置推断、学习者反馈和实际运行验证不可混为一谈；未验证事项保持待验证。
+
+## 重要状态说明
+
+- 2026-12-01 的后端构建、Spring Boot 启动及 Swagger HTTP 200 有验证记录；详细依据见启动验证报告。该记录不代表本次重新验证。
+- Task 5 Vue 前端启动及前后端登录验证尚未开始。
+- `memory-bank/decisions.md` 当前是空模板；其他已索引的 memory-bank 文档均有实质内容。
+- 启动指南记录的操作命令供后续执行参考；执行前应检查本机当前环境和敏感配置，不将文档中的历史反馈当作当前机器状态。

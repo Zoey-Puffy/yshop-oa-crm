@@ -1,93 +1,101 @@
-# Session Logging Rules
+# 会话记录规则
 
-## 1. Purpose
+## 1. 目的
 
-Maintain a persistent record of Cline sessions to support project traceability, knowledge accumulation, and future AI-assisted development.
+为每次 Cline 会话保留记录，便于追溯项目过程、积累知识，并支持后续 AI 辅助开发。
 
-## 2. When to Create Logs
+## 2. 创建时机
 
-After every Cline session finishes, create a Markdown log in:
+每次 Cline 会话结束后，都要在以下目录创建一份 Markdown 记录：
 
 `ai-context/session-logs/`
 
-Every completed Cline session must have a corresponding session log, regardless of task size or complexity.
+无论任务大小或复杂程度，每次已完成的会话都必须有对应记录。
 
-- Create the log after the current session's work has finished.
-- Do not skip logging because the task is small or involves only analysis or configuration.
-- If no meaningful project changes were made, briefly record the session objective, conclusions, and completion status.
-- Do not create duplicate logs for the same session.
+- 在本次会话工作完成后创建记录。
+- 不因任务仅涉及分析或配置而省略记录。
+- 如果没有重要项目变更，简要记录任务目标、结论和完成状态。
+- 同一会话不得重复创建记录。
 
-## 3. File Naming
+## 3. 文件命名
 
-Use the following format:
+使用以下格式：
 
-`YYYY-MM-DD-short-task-description.md`
+`YYYY-MM-DD-简短任务描述.md`
 
-Use concise, descriptive Chinese filenames.
+文件名应使用简洁、明确的中文描述。
 
-## 4. Required Content
+## 4. 必须记录的内容
 
-Each log should contain:
+每份记录应包含以下内容：
 
-### 1. Task Objective
-- What problem was being addressed?
-- What was the expected outcome?
+### 1. 任务目标
 
-### 2. Execution Process
-- Main steps actually performed.
-- Important technical decisions and their reasons.
+- 本次要解决什么问题？
+- 预期结果是什么？
 
-### 3. File Changes
-- Files created, modified, or deleted.
-- Purpose of each significant change.
+### 2. 执行过程
 
-### 4. Technical Knowledge
-- Important implementation details.
-- Relevant configuration, architecture, and technical concepts.
+- 实际执行的主要步骤。
+- 重要技术决策及其原因。
 
-### 5. Verification Results
-- Commands and tests actually executed.
-- Actual results and any failures.
-- Clearly distinguish verified results from unverified assumptions.
+### 3. 文件变更
 
-### 6. Outstanding Issues
-- Incomplete work.
-- Known risks and limitations.
-- Recommended next steps.
+- 创建、修改或删除了哪些文件。
+- 说明每项重要变更的用途。
 
-### 7. Completion Status
+### 4. 技术知识
 
-Clearly classify items as:
-- Completed
-- Partially completed
-- Not completed
+- 重要实现细节。
+- 相关配置、架构和技术概念。
 
-## 5. Logging Requirements
+### 5. 验证结果
 
-- Only record actions and results supported by the actual conversation and tool execution.
-- Never invent implementation details, test results, or successful verification.
-- Do not claim that a task is complete if it has only been partially completed.
-- Do not repeat or execute completed work merely for logging.
-- Do not include passwords, API keys, access tokens, or other sensitive information.
-- Keep logs concise but sufficiently detailed for another AI session or a developer to continue the work.
-- Use relative project paths where possible.
-- Use Chinese in the file content.
+- 实际执行的命令和测试。
+- 实际结果及失败情况。
+- 明确区分已验证结果与未经验证的假设。
 
-## 6. Relationship with Project Documentation
+### 6. 未解决事项
 
-Session logs are historical records, not replacements for maintained project documentation.
+- 尚未完成的工作。
+- 已知风险和限制。
+- 建议的后续步骤。
 
-When a task changes important project knowledge, architecture, development procedures, or technical decisions:
+### 7. 完成状态
 
-- Update the relevant documentation under `ai-context/` when appropriate.
-- Keep session logs focused on what happened during the current session.
-- Do not duplicate entire existing documentation files into session logs.
+明确将事项归类为：
 
-## 7. Final Response
+- 已完成。
+- 部分完成。
+- 未完成。
 
-After creating a session log:
-- Tell the user the exact log file path.
-- Briefly summarize the task completion status.
-- Mention any unverified results or outstanding issues.
+## 5. 记录要求
 
-If a log cannot be created, explicitly explain why.
+- 只记录当前对话和工具执行能够证明的操作与结果。
+- 不得编造实现细节、测试结果或验证成功的结论。
+- 任务只完成一部分时，不得声称全部完成。
+- 不要为了写记录而重复已经完成的工作或再次执行操作。
+- 不得记录密码、API 密钥、访问令牌或其他敏感信息。
+- 记录应简洁，同时提供足够信息，便于其他开发者或后续 AI 会话继续工作。
+- 尽可能使用相对于项目根目录的路径。
+- 记录正文使用中文。
+
+## 6. 与项目文档的关系
+
+会话记录是历史过程记录，不能替代持续维护的项目知识文档。
+
+当任务改变了重要项目知识、架构、开发流程或技术决策时：
+
+- 视情况更新 `ai-context/` 下相关文档。
+- 会话记录聚焦本次实际发生的事情。
+- 不要将现有知识文档全文重复粘贴到会话记录中。
+
+## 7. 最终汇报
+
+创建会话记录后：
+
+- 告知用户记录文件的准确路径。
+- 简要说明任务完成状态。
+- 说明尚未验证的结果或未解决事项。
+
+如果无法创建会话记录，应明确说明原因。
