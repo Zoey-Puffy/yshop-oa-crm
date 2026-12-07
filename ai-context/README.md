@@ -60,7 +60,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [../.clinerules/00-global.md](../.clinerules/00-global.md) | 全局开发、教学协作、权限及知识库维护规则 |
 | [../.clinerules/01-backend.md](../.clinerules/01-backend.md) | Java、XML、Maven 后端开发规则 |
 | [../.clinerules/02-session-logging.md](../.clinerules/02-session-logging.md) | Cline 会话记录格式、内容与归档规则；实际路径为项目根目录 `.clinerules/02-session-logging.md` |
-| [memory-bank/decisions.md](memory-bank/decisions.md) | 技术决策、问题记录和特殊实现原因；当前仍为空模板，后续有决策时填写 |
+| [memory-bank/decisions.md](memory-bank/decisions.md) | 经确认的长期开发、环境与协作决策及其依据；AI 建议或未确认选择不作为正式决定 |
 
 ### 当前任务进度与长期上下文
 
@@ -72,6 +72,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | 后端启动指导过程的历史记录；保留当时的 Task 编号和操作证据 |
 | [session-logs/2026-12-07-知识库规则审计.md](session-logs/2026-12-07-知识库规则审计.md) | 本次知识库与规则审计记录 |
 | [session-logs/2026-12-07-专题文档质量整理.md](session-logs/2026-12-07-专题文档质量整理.md) | 本次专题文档审计、整理范围和验证记录 |
+| [session-logs/2026-12-07-memory-bank决策记录初始化.md](session-logs/2026-12-07-memory-bank决策记录初始化.md) | 本次决策候选审查、确认过程和文件初始化记录 |
 
 ## 按任务选择阅读顺序
 
@@ -98,5 +99,5 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 
 - 2026-12-01 的后端构建、Spring Boot 启动及 Swagger HTTP 200 有验证记录；详细依据见启动验证报告。该记录不代表本次重新验证。
 - Task 5 Vue 前端启动及前后端登录验证尚未开始。
-- `memory-bank/decisions.md` 当前是空模板；其他已索引的 memory-bank 文档均有实质内容。
+- `memory-bank/decisions.md` 已记录经确认的项目协作约定和本机开发环境决策；具体日期未能确认的条目明确标注，不推定日期。
 - 启动指南记录的操作命令供后续执行参考；执行前应检查本机当前环境和敏感配置，不将文档中的历史反馈当作当前机器状态。
