@@ -168,12 +168,20 @@
 | HTTP | 路径 | 方法 | Service 方法 | 用途 | 前端调用 |
 |------|------|------|--------------|------|----------|
 | GET | `/crm/analysis-achievement/sales?relation=` | `getSales`（`relation` 默认 `my`） | `AchievementService.getSales` | 销售简报 | `Home/components/echart/index.vue`（引用 `AchievementApi`，具体方法待验证） |
-
 ### 9.5 业绩目标（`CrmAchievementController`，`/crm/achievement`）
 
 | HTTP | 路径 | 方法 | 权限 | 用途 | 前端调用 |
 |------|------|------|------|------|----------|
 | POST | `/crm/achievement/create` | `createAchievement` | `crm:achievement:create` | 新增业绩目标（部门或员工） | `crmachievement/index.vue`、`AchievementForm*.vue` |
+| PUT | `/crm/achievement/update` | `updateAchievement` | `crm:achievement:update` | 修改业绩目标 | `AchievementForm*.vue` |
+| DELETE | `/crm/achievement/delete?id=` | `deleteAchievement` | `crm:achievement:delete` | 删除业绩目标 | 调用页面待验证 |
+| GET | `/crm/achievement/get?id=` | `getAchievement` | `crm:achievement:query` | 业绩目标详情 | 调用页面待验证 |
+| GET | `/crm/achievement/depts?type=&year=` | `getDeptsAchievement` | `crm:achievement:query` | 部门业绩列表 | `crmachievement/index.vue` |
+| GET | `/crm/achievement/page` | `getAchievementPage` | `crm:achievement:query` | 员工业绩分页 | `crmachievement/index.vue` |
+| GET | `/crm/achievement/count?type=&year=&month=` | `getAchievementCount` | 无 `@PreAuthorize` | 业绩统计（首页图表） | `Home/components/echart/index.vue`（具体方法待验证） |
+| GET | `/crm/achievement/detailCount` | `getAchievementDetailCount` | 无 `@PreAuthorize` | 员工业绩明细 | `crmachievement/index.vue`（调用细节待验证） |
+| GET | `/crm/achievement/count?type=&year=&month=` | `getAchievementCount` | 无 `@PreAuthorize` | 业绩统计（首页图表） | `Home/components/echart/index.vue`（具体方法待验证） |
+| GET | `/crm/achievement/detailCount` | `getAchievementDetailCount` | 无 `@PreAuthorize` | 员工业绩明细 | `crmachievement/index.vue`（调用细节待验证） |
 
 ## 10. 在线支付（`PayController`，`/crm/order`）
 
@@ -185,6 +193,7 @@
 
 
 > 注：源码中 `@RequestMapping(value = "/notify/payBack{detailsId}.json")` 的 `{detailsId}` 与 `.json` 之间没有分隔符，实际回调地址与商户后台 `notify_url` 是否一致，**待验证**。
+
 ## 11. 前后端不一致汇总（已通过路径差集核实）
 
 以下路径为「前端 `src/api/crm/**/*.ts` 中定义，但后端 CRM Controller 无对应映射」。判定方法：提取前端所有 `/crm/...` 字符串与后端 `@RequestMapping` + `@XxxMapping` 拼接结果做差集。
@@ -203,15 +212,9 @@
 
 1. `/crm/clues/createCustomer` 的线索转客户实现，需确认是否由其它接口或定时任务承担。
 2. `/crm/order/notify/payBack{detailsId}.json` 回调地址与第三方商户后台配置是否一致（源码中 `{detailsId}` 无分隔符）。
-3. `/crm/achievement/count`、`/crm/achievement/detailCount`、`/crm/analysis-achievement/sales` 在前端的具体调用方法。
+3. `/crm/achievement/count`、`/crm/achievement/detailCount`、`/crm/analysis-achievement/sales` 在前端的具体调用方法及页面覆盖。
 4. `customerNum`、`notRecordDay`、`notSuccessDay` 三个 Redis key 的前缀与 `RedisUtil` 实现（未读取 `RedisUtil` 源码）。
 5. 历史 SQL 日志中出现过 `/admin-api/crm/analysis-rank/contract`，当前 CRM 源码中无 `Rank*` 类，排行接口是否已删除，待确认。
 
-| PUT | `/crm/achievement/update` | `updateAchievement` | `crm:achievement:update` | 修改业绩目标 | `AchievementForm*.vue` |
-| DELETE | `/crm/achievement/delete?id=` | `deleteAchievement` | `crm:achievement:delete` | 删除业绩目标 | 待验证 |
-| GET | `/crm/achievement/get?id=` | `getAchievement` | `crm:achievement:query` | 业绩目标详情 | 待验证 |
-| GET | `/crm/achievement/depts?type=&year=` | `getDeptsAchievement` | `crm:achievement:query` | 部门业绩列表 | `crmachievement/index.vue` |
-| GET | `/crm/achievement/page` | `getAchievementPage` | `crm:achievement:query` | 员工业绩分页 | `crmachievement/index.vue` |
-| GET | `/crm/achievement/count?type=&year=&month=` | `getAchievementCount` | 无 `@PreAuthorize` | 业绩统计（首页图表） | `Home/components/echart/index.vue`（**具体方法待验证**） |
-| GET | `/crm/achievement/detailCount` | `getAchievementDetailCount` | 无 `@PreAuthorize` | 员工业绩明细 | `crmachievement/index.vue`（待验证） |
+> 业绩统计与明细的接口映射见第 9.5 节；其具体前端调用位置仍待验证。
 

@@ -92,11 +92,11 @@
 | Redis 端口 | 6379 | `docker ps` 验证 |
 | Redis 无密码 | 确认 | `CONFIG GET requirepass` 验证 |
 
-> 所有连接参数均通过实际操作验证，非仅基于配置推断。
+> 上述参数依据 2026-11-15 的实际操作记录；不是本次重新验证。
 
-## 5. 后端构建与启动验证（2026-12-01）
+## 4. 后端构建与启动验证（2026-12-01）
 
-### 5.1 工具链与构建
+### 4.1 工具链与构建
 
 | 项目 | 实际结果 | 状态 |
 |------|----------|------|
@@ -107,7 +107,7 @@
 | 完整构建 | `mvn clean install package "-Dmaven.test.skip=true"`，学习者反馈 `BUILD SUCCESS` | ✅ |
 | 可执行 jar | `yshop-crm/yshop-server/target/yshop-server.jar`，191,927,624 字节 | ✅ 存在性由 AI 只读检查 |
 
-### 5.2 运行与 HTTP
+### 4.2 运行与 HTTP
 
 启动目录：`D:\workspace\yshop-oa-crm\yshop-crm\yshop-server\target`
 
@@ -124,11 +124,11 @@ java -jar .\yshop-server.jar --spring.profiles.active=local
 | Swagger UI | `http://localhost:48081/swagger-ui`，页面打开且 HTTP 状态码 200 | ✅ |
 | MySQL 连通 | MySQL CLI 执行 `SELECT 1 AS db_connection` 返回 1 | ✅ |
 | Redis 连通 | `docker exec yshop-redis redis-cli PING` 返回 `PONG` | ✅ |
-| 文件存储目录 | 学习者反馈设置为 `D:/workspace/yshop-data/file/` 并已创建；本报告未在学习者机器独立检查目录 | 学习者反馈 |
+| 文件存储目录 | 学习者反馈设置为 `D:/workspace/yshop-data/file/` 并已创建；报告未独立检查 | 学习者反馈 |
 
 以上结果由学习者执行并反馈，jar 文件信息为 AI 只读检查结果。数据库凭据、API 密钥不记录于本报告。
 
-## 6. 尚未覆盖的运行期场景
+## 5. 尚未覆盖的运行期场景
 
 - 当前启动已通过数据库 `SELECT 1`、Redis `PING`、Spring Boot 启动日志及 Swagger UI HTTP 200 验证。
 - Druid、Redisson 的独立连接池/客户端诊断信息未单独检查；应用成功启动及 HTTP 可访问并不能替代专项诊断。

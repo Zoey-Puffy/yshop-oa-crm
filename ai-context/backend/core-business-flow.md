@@ -58,6 +58,36 @@
 | 动作 | 接口 | 实现 | 关键逻辑 |
 |------|------|------|----------|
 | 放入公海 | `GET /crm/customer/do-open?id=` | `CrmCustomerServiceImpl#openCustomer` | `owner_user_id` 置 `0`；同步将所有联系人的 `owner_user_id` 置 `0`；删除客户跟进记录；写日志「放入公海」 |
+| 领取公海客户 | `GET /crm/customer/receive?id=` | `CrmCustomerServiceImpl#receiveCustomer` | 先 `limitCustomer`；负责人设为当前用户；更新领取/跟进时间；联系人同步归属；写日志「公海领取客户」 |
+| 自动放入公海 | 定时任务 `customerAutoJob` | `CustomerAutoJob#execute` | 按 Redis 中的规则检查客户；详见第 8 节 |
+
+> 公海与私海：`owner_user_id = 0` 视为公海；`getCustomerPage` 中 `type=open` 时仅查 `ids=[0]`。
+
+### 3.3 删除约束（已确认）
+
+`CrmCustomerServiceImpl#deleteCustomer` 删除前检查商机、合同、回款关联；存在任一关联则禁止删除。删除时同时删除该客户的跟进记录与联系人。
+
+### 3.4 成交状态（已确认）
+
+成交由**合同审批通过**触发（见第 5 节），客户 `deal_status` 置 `1`，累加 `purchase_times`、`purchase_total`，记录 `deal_time`。
+
+## 4. 商机（Business）
+
+### 4.1 基本信息
+
+- 实体 `CrmBusinessDO`，表 `yshop_crm_business`；商机产品在 `yshop_crm_business_product`。
+- `is_end`（`BusinessStatusEnum`）：`0` 洽谈中，`1` 成交，`2` 失败，`3` 无效。
+- `status`：销售阶段，具体取值**待验证**（DDL 注释未列出）。
+
+### 4.2 创建（已确认）
+
+`CrmBusinessServiceImpl#createBusiness`（`@Transactional`）：设置 `owner_user_id` 为当前用户，写入商机，批量写入商机产品（回填 `business_id`）。
+
+### 4.3 与合同的关系（已确认）
+
+- 合同可通过 `business_id` 关联商机（新增合同时可空）。
+- 合同审批通过时，若 `business_id > 0`，将商机 `is_end` 置为 `1`，备注写入「合同已签署成交」。
+- 合同被拒绝时（`CrmFlowLogServiceImpl#examine`），将商机 `is_end` 置为 `2`，备注写入「合同被拒绝签约失败」。
 
 ## 5. 合同（Contract）
 
@@ -107,6 +137,23 @@
 - 若关联商机，`is_end` → 2（失败）。
 - 站内通知发起人「您提交的审核被拒绝」。
 
+
+### 5.4 删除与修改约束（已确认）
+
+- `deleteContract`：仅当 `check_status = 0` 时允许删除，否则报错「合同不是待审核状态不可以删除」。
+- `updateContract`：会重新写入合同产品，但**不会**重新调用 `updateAfter`，审批流程不会因修改重置（`updateAfter` 调用处已被注释，**设计意图待验证**）。
+
+## 6. 回款（Receivables）
+
+### 6.1 创建（已确认）
+
+`CrmContractReceivablesServiceImpl#createContractReceivables`：写入回款（`owner_user_id` 为当前用户），调用 `flowService.sendNextStep(receivables, id, "")` 发起审批。回款与合同共用审批流程模板（`flow.types = receivables`）。
+
+### 6.2 审批通过（已确认）
+
+`CrmFlowLogServiceImpl#examine` 中 `RECEIVABLES` 分支（整条审批链完成后）：
+- 回款 `check_status` → `2`，`step_id` 更新。
+- 调用 `contractMapper.incReturnMoney(money, contractId)`，累加合同已回款金额 `return_money`。
 
 ### 6.3 在线支付（已确认）
 
@@ -186,51 +233,3 @@
 7. 商机 `status` 的销售阶段取值。
 
 > 注意：`CrmContractServiceImpl#check(CheckInfoVO)` 标注了 `@Deprecated`。前端 `ContractForm2.vue` 仍调用 `ContractApi.checkContract` → `POST /crm/contract/check`，这一调用链与审批记录驱动的 `examine` 并存。**该页面是否仍在菜单中使用，待验证**。
-
-### 5.4 删除与修改约束（已确认）
-
-- `deleteContract`：仅当 `check_status = 0` 时允许删除，否则报错「合同不是待审核状态不可以删除」。
-- `updateContract`：会重新写入合同产品，但**不会**重新调用 `updateAfter`，审批流程不会因修改重置（`updateAfter` 调用处已被注释，**设计意图待验证**）。
-
-## 6. 回款（Receivables）
-
-### 6.1 创建（已确认）
-
-`CrmContractReceivablesServiceImpl#createContractReceivables`：写入回款（`owner_user_id` 为当前用户），调用 `flowService.sendNextStep(receivables, id, "")` 发起审批。回款与合同共用审批流程模板（`flow.types = receivables`）。
-
-### 6.2 审批通过（已确认）
-
-`CrmFlowLogServiceImpl#examine` 中 `RECEIVABLES` 分支（整条审批链完成后）：
-- 回款 `check_status` → `2`，`step_id` 更新。
-- 调用 `contractMapper.incReturnMoney(money, contractId)`，累加合同已回款金额 `return_money`。
-
-| 领取公海客户 | `GET /crm/customer/receive?id=` | `CrmCustomerServiceImpl#receiveCustomer` | 先 `limitCustomer`；`owner_user_id` 设为当前用户；更新领取/跟进时间；联系人同步归属；写日志「公海领取客户」 |
-| 自动放入公海 | 定时任务 `customerAutoJob` | `CustomerAutoJob#execute` | 见第 8 节 |
-
-> 公海与私海：`owner_user_id = 0` 视为公海；`getCustomerPage` 中 `type=open` 时仅查 `ids=[0]`。
-
-### 3.3 删除约束（已确认）
-
-`CrmCustomerServiceImpl#deleteCustomer` 删除前检查以下关联，**存在任一则禁止删除**：商机、合同、回款（分别按 `customer_id` 计数）。删除时同时删除该客户的跟进记录与联系人。
-
-### 3.4 成交状态（已确认）
-
-成交由**合同审批通过**触发（见第 5 节），客户 `deal_status` 置 `1`，累加 `purchase_times`、`purchase_total`，记录 `deal_time`。
-
-## 4. 商机（Business）
-
-### 4.1 基本信息
-
-- 实体 `CrmBusinessDO`，表 `yshop_crm_business`；商机产品在 `yshop_crm_business_product`。
-- `is_end`（`BusinessStatusEnum`）：`0` 洽谈中，`1` 成交，`2` 失败，`3` 无效。
-- `status`：销售阶段，具体取值**待验证**（DDL 注释未列出）。
-
-### 4.2 创建（已确认）
-
-`CrmBusinessServiceImpl#createBusiness`（`@Transactional`）：设置 `owner_user_id` 为当前用户，写入商机，批量写入商机产品（回填 `business_id`）。
-
-### 4.3 与合同的关系（已确认）
-
-- 合同可通过 `business_id` 关联商机（新增合同时可空）。
-- 合同审批通过时，若 `business_id > 0`，将商机 `is_end` 置为 `1`，备注写入「合同已签署成交」。
-- 合同被拒绝时（`CrmFlowLogServiceImpl#examine`），将商机 `is_end` 置为 `2`，备注写入「合同被拒绝签约失败」。

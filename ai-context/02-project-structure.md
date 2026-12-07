@@ -10,7 +10,7 @@
 | `yshop-crm-vue/` | 后台前端 Vue 3 + Vite 工程 |
 | `yshop-crm/sql/` | 数据库初始化脚本与增量脚本 |
 | `yshop-crm/script/` | Docker、部署脚本 |
-| `ai-content/memory-bank/` | 已有的开发记忆文件（模板） |
+| `ai-context/memory-bank/` | 当前任务状态、阶段进度、技术上下文与决策记录 |
 | `.clinerules/` | 已有的 Cline 规则文件 |
 | `assets/` | README 引用的图片资源 |
 | `README.md`、`LICENSE`、`.gitignore`、`.clineignore` | 项目说明与忽略规则 |

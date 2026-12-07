@@ -251,7 +251,9 @@ Docker 环境变量（docker-compose.yml ARGS 传入）
 
 ---
 
-## 6. startup-guide.md 需要修正的内容
+## 6. 对启动指南的审计建议（基于 2026-11-12 版本）
+
+> 本节问题清单对应本报告审计时的 startup-guide 版本。后续指南已更新；执行启动操作时应以当前 `startup-guide.md` 和 `startup-verification.md` 为准，不要将下表直接视为现存问题清单。
 
 | 编号 | 当前内容 | 问题 | 建议修正 |
 |------|----------|------|----------|

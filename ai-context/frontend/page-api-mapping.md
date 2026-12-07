@@ -168,31 +168,46 @@
 
 > 页面层调用的统计以 `Select-String` 的正则匹配为准，动态拼接的方法名（如 `Api[name]()`）无法被统计，若存在则需人工确认。
 
+### 9.1 发票（`InvoiceApi`）
+
+| 方法 | 后端接口 | 调用页面 |
+|------|----------|----------|
 | `getInvoice` | `GET /crm/invoice/get` | `crminvoice/InvoiceForm.vue`、`InvoiceForm2.vue`、`InvoiceForm3.vue` |
 | `createInvoice` | `POST /crm/invoice/create` | `crminvoice/InvoiceForm.vue` |
 | `updateInvoice` | `PUT /crm/invoice/update` | `crminvoice/InvoiceForm.vue` |
 | `deleteInvoice` | `DELETE /crm/invoice/delete` | `crminvoice/index.vue`、`index2.vue` |
 | `checkInvoice` | `POST /crm/invoice/check` | `crminvoice/InvoiceForm2.vue`（审核） |
 | `issueInvoice` | `PUT /crm/invoice/issue` | `crminvoice/InvoiceForm3.vue`（开票） |
-| `exportInvoice` | `GET /crm/invoice/export-excel` | ⚠ 后端缺失；`crminvoice/index.vue`、`index2.vue` 调用 |
+| `exportInvoice` | `GET /crm/invoice/export-excel` | 后端缺失；`crminvoice/index.vue`、`index2.vue` 调用 |
 
+### 9.2 联系人（`CustomerContactsApi`）
+
+| 方法 | 后端接口 | 调用页面 |
+|------|----------|----------|
 | `createCustomerContacts` | `POST /crm/customer-contacts/create` | `crmcustomercontacts/CustomerContactsForm.vue`、`crmcustomer/components/contacts/CustomerContactsForm.vue` |
 | `updateCustomerContacts` | `PUT /crm/customer-contacts/update` | 同上 |
 | `deleteCustomerContacts` | `DELETE /crm/customer-contacts/delete` | `crmcustomercontacts/index.vue`、`crmcustomer/components/contacts/index.vue` |
-| `exportCustomerContacts` | `GET /crm/customer-contacts/export-excel` | ⚠ 后端缺失；`crmcustomercontacts/index.vue`、`crmcustomer/components/contacts/index.vue` 调用 |
-| `importTemplate` | `GET /crm/customer-contacts/get-import-template` | ⚠ 后端缺失；API 中定义，页面调用待验证 |
+| `exportCustomerContacts` | `GET /crm/customer-contacts/export-excel` | 后端缺失；两个联系人列表页调用 |
+| `importTemplate` | `GET /crm/customer-contacts/get-import-template` | 后端缺失；页面调用待验证 |
 
-| `pay` | `POST /crm/order/pay` | `crmcontractreceivables/ContractReceivablesForm.vue`（微信扫码，`paytype: 'weixin'`） |
-| `exportContractReceivables` | `GET /crm/contract-receivables/export-excel` | ⚠ 后端缺失；`crmcontractreceivables/index.vue`、`index2.vue` 调用 |
+### 9.3 回款与合同（`ContractReceivablesApi`、`ContractApi`）
 
-| `getIndexCount` | `GET /crm/index/getCount` | `views/Home/Index.vue`、`views/Home/wait.vue`（首页统计，接口路径不属于合同控制器） |
-| `exportContract` | `GET /crm/contract/export-excel` | ⚠ 后端缺失；`crmcontract/index.vue`、`index2.vue` 调用 |
+| 方法 | 后端接口 | 调用页面 |
+|------|----------|----------|
+| `pay` | `POST /crm/order/pay` | `crmcontractreceivables/ContractReceivablesForm.vue`（微信扫码） |
+| `exportContractReceivables` | `GET /crm/contract-receivables/export-excel` | 后端缺失；回款列表页调用 |
+| `getIndexCount` | `GET /crm/index/getCount` | `views/Home/Index.vue`、`views/Home/wait.vue`；路径不属于合同控制器 |
+| `exportContract` | `GET /crm/contract/export-excel` | 后端缺失；合同列表页调用 |
 
-| `getClues` | `GET /crm/clues/get` | `crmclues/CluesDetail.vue`、`CluesForm.vue`、`crmclues/components/customer/CustomerForm.vue`、`crmcluesrecord/RecordForm.vue`、`crmopenclues/CluesForm.vue` |
+### 9.4 线索（`CluesApi`）
+
+| 方法 | 后端接口 | 调用页面 |
+|------|----------|----------|
+| `getClues` | `GET /crm/clues/get` | `crmclues/CluesDetail.vue`、`CluesForm.vue`、线索转客户表单、线索跟进表单、公海线索表单 |
 | `createClues` | `POST /crm/clues/create` | `crmclues/CluesForm.vue`、`crmopenclues/CluesForm.vue` |
-| `updateClues` | `PUT /crm/clues/update` | `crmclues/CluesDetail.vue`、`CluesForm.vue`、`crmopenclues/CluesForm.vue` |
+| `updateClues` | `PUT /crm/clues/update` | 线索详情、表单和公海线索表单 |
 | `deleteClues` | `DELETE /crm/clues/delete` | `views/crm/crmclues/index.vue` |
-| `openClues` | `GET /crm/clues/open` | `crmclues/CluesDetail.vue`、`crmclues/index.vue`（放入公海） |
-| `receClues` | `GET /crm/clues/receive` | `views/crm/crmopenclues/index.vue`（领取） |
-| `createCustomer` | `POST /crm/clues/createCustomer` | `crmclues/components/customer/CustomerForm.vue`（线索转客户）⚠ 后端缺失 |
-| `exportClues` | `GET /crm/clues/export-excel` | ⚠ 后端缺失；前端页面未见调用 |
+| `openClues` | `GET /crm/clues/open` | 线索详情和列表 |
+| `receClues` | `GET /crm/clues/receive` | `views/crm/crmopenclues/index.vue` |
+| `createCustomer` | `POST /crm/clues/createCustomer` | `crmclues/components/customer/CustomerForm.vue`；后端缺失 |
+| `exportClues` | `GET /crm/clues/export-excel` | 后端缺失；前端页面调用未见 |

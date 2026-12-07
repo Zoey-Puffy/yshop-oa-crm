@@ -67,6 +67,19 @@
 
 ### 2.4 `yshop_crm_contract`（合同，`CrmContractDO`）
 
+| 字段 | 类型 | 含义 |
+|------|------|------|
+| `customer_id` / `business_id` / `contacts_id` | bigint | 客户、来源商机、客户签约人（联系人） |
+| `number` | varchar | 合同编号（`getCode` 生成） |
+| `money` / `total_price` / `return_money` / `invoice_money` | decimal | 合同金额、产品总金额、已回款、已开票金额 |
+| `check_status` | int | `0` 待审核、`1` 审核中、`2` 审核通过、`3` 审核未通过（`ContractStatusEnum`） |
+| `flow_id` / `step_id` | bigint | 审批流程 ID、当前审批步骤 ID（`yshop_crm_flow_step.id`） |
+| `check_admin_id` | varchar | 已审批人 ID 列表（逗号分隔） |
+| `flow_admin_id` | varchar | 当前待审批人 ID（逗号分隔） |
+| `order_admin_id` | bigint | 公司签约人 |
+| `expire_handle` | int | `0` 合同过期未处理，`1` 已续签，`2` 不再合作 |
+| `source_id` | int | 客户来源（新增/修改时取自客户的 `source`） |
+
 ### 2.5 `yshop_crm_contract_receivables`（回款，`CrmContractReceivablesDO`）
 
 | 字段 | 类型 | 含义 |
@@ -105,6 +118,14 @@
 
 ### 2.8 其它表
 
+| 表 | 关键字段 | 说明 |
+|----|----------|------|
+| `yshop_crm_record` | `types` enum(`business`,`clues`,`customer`)、`types_id`、`content`、`record_type`、`next_time`、`lng` / `lat` | 跟进记录。`types` 枚举不含 `contract`，与 `TypesEnum` 的取值范围不同，见第 4 节 |
+| `yshop_crm_operatelog` | `customer_id`、`contract_id`、`receivable_id`、`title`、`content`、`url`、`ip` | 操作日志，由 `CrmOperatelogService.createLog` 写入 |
+| `yshop_crm_message` | `relation_type`、`relation_id`、`to_user_id`、`from_user_id`、`status`、`read_time` | 站内消息；审批通知与跟进提醒写入此表 |
+| `yshop_crm_achievement` | `type`、`type_id`、`config`、`year`、`january`～`december`、`yeartarget` | 业绩目标，按月拆分 |
+| `yshop_crm_customer_contacts` | `customer_id`、`name`、`mobile`、`decision`、`sex`、`owner_user_id` | 客户联系人 |
+| `yshop_crm_business_product` / `yshop_crm_contract_product` | `business_id` / `contract_id`、`product_id`、`price`、`nums`、`subtotal`（合同另有 `discount`） | 产品明细；`product_id` 指向商城商品表（`yshop-module-product`） |
 
 ## 3. 核心关联关系（逻辑关联）
 
@@ -147,23 +168,3 @@
 
 | 表 | 关键字段 | 说明 |
 |----|----------|------|
-| `yshop_crm_record` | `types` enum(`business`,`clues`,`customer`)、`types_id`、`content`、`record_type`、`next_time`、`lng` / `lat` | 跟进记录。**`types` 枚举不含 `contract`**，与 `TypesEnum`（含 contract/receivables/invoice）不一致，见第 4 节 |
-| `yshop_crm_operatelog` | `customer_id`、`contract_id`、`receivable_id`、`title`、`content`、`url`、`ip` | 操作日志，由 `CrmOperatelogService.createLog` 写入 |
-| `yshop_crm_message` | `relation_type`（如 `examine`）、`relation_id`、`to_user_id`、`from_user_id`、`status`（0 未操作，1 已操作）、`read_time` | 站内消息。审批通知与跟进提醒写入此表 |
-| `yshop_crm_achievement` | `type`（2 员工，3 部门）、`type_id`、`config`（1 销售目标，2 回款目标）、`year`、`january`~`december`、`yeartarget` | 业绩目标，按月拆分 |
-| `yshop_crm_customer_contacts` | `customer_id`、`name`、`mobile`、`decision`（1 是，0 否，-1 未知）、`sex`（1 男，0 女，-1 未知）、`owner_user_id` | 客户联系人 |
-| `yshop_crm_business_product` / `yshop_crm_contract_product` | `business_id` / `contract_id`、`product_id`、`price`、`nums`、`subtotal`（合同另有 `discount`） | 产品明细，`product_id` 指向商城商品表（`yshop-module-product`） |
-
-
-| 字段 | 类型 | 含义 |
-|------|------|------|
-| `customer_id` / `business_id` / `contacts_id` | bigint | 客户、来源商机、客户签约人（联系人） |
-| `number` | varchar | 合同编号（`getCode` 生成） |
-| `money` / `total_price` / `return_money` / `invoice_money` | decimal | 合同金额、产品总金额、已回款、已开票金额 |
-| `check_status` | int | `0` 待审核、`1` 审核中、`2` 审核通过、`3` 审核未通过（`ContractStatusEnum`） |
-| `flow_id` / `step_id` | bigint | 审批流程 ID、当前审批步骤 ID（`yshop_crm_flow_step.id`） |
-| `check_admin_id` | varchar | 已审批人 ID 列表（逗号分隔） |
-| `flow_admin_id` | varchar | 当前待审批人 ID（逗号分隔） |
-| `order_admin_id` | bigint | 公司签约人 |
-| `expire_handle` | int | `0` 合同过期未处理，`1` 已续签，`2` 不再合作 |
-| `source_id` | int | 客户来源（新增/修改时取自客户的 `source`） |

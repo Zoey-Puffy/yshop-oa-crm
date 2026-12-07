@@ -27,25 +27,25 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | 文档 | 用途 |
 |------|------|
 | [backend/module-list.md](backend/module-list.md) | Maven 模块和 CRM 业务包索引；新增或定位后端业务时阅读 |
-| [backend/api-inventory.md](backend/api-inventory.md) | CRM Controller 接口及前后端接口差异；修改接口时阅读 |
+| [backend/api-inventory.md](backend/api-inventory.md) | CRM Controller 接口、权限及前后端接口差异；静态映射，修改接口时需对照源码复核 |
 | [backend/database-tables.md](backend/database-tables.md) | CRM 数据表、实体、逻辑关联及字段注意事项；修改持久化逻辑时阅读 |
-| [backend/core-business-flow.md](backend/core-business-flow.md) | 线索、客户、合同、审批、回款、发票等业务流程；修改业务规则时阅读 |
+| [backend/core-business-flow.md](backend/core-business-flow.md) | 线索、客户、商机、合同、审批、回款、发票及任务流程；修改业务规则时阅读 |
 
 ### 前端开发知识
 
 | 文档 | 用途 |
 |------|------|
 | [frontend/module-list.md](frontend/module-list.md) | 前端结构、路由生成、菜单与权限、CRM 页面状态 |
-| [frontend/page-api-mapping.md](frontend/page-api-mapping.md) | 页面、API 方法与后端接口映射；修改页面或调用时阅读 |
+| [frontend/page-api-mapping.md](frontend/page-api-mapping.md) | 页面、API 方法与后端接口映射；静态映射结论，修改页面或调用时需对照源码复核 |
 
 ### 环境配置、启动与验证
 
 | 文档 | 用途 |
 |------|------|
-| [development/startup-guide.md](development/startup-guide.md) | 本地后端与前端实际操作指导；执行启动步骤前阅读，逐步核对验证状态 |
-| [development/startup-verification.md](development/startup-verification.md) | 已执行的环境、数据库、Redis、后端构建启动命令及验证依据；区分验证人和证据 |
-| [development/startup-plan.md](development/startup-plan.md) | 启动环境方案及历史任务规划；其中旧任务编号不代表当前 Task 编号 |
-| [development/startup-audit.md](development/startup-audit.md) | 基于源码与配置的启动环境静态审计；不是运行验证报告，部分建议需结合后续实测复核 |
+| [development/startup-guide.md](development/startup-guide.md) | 本地后端与前端操作指导；后端历史实测与前端未实测状态分开标明 |
+| [development/startup-verification.md](development/startup-verification.md) | 2026-11-15 数据库/Redis及 2026-12-01 后端构建启动的历史验证依据；不是当前环境复验 |
+| [development/startup-plan.md](development/startup-plan.md) | 2026-11-12 制定的历史环境方案；安装状态、任务编号及步骤不代表当前状态 |
+| [development/startup-audit.md](development/startup-audit.md) | 基于源码与配置的静态启动审计；其中指南问题清单对应旧版本，不能视作当前运行验证 |
 
 ### 测试与验证
 
@@ -71,6 +71,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [memory-bank/techContext.md](memory-bank/techContext.md) | 已记录的工具版本、环境和技术上下文；环境状态应注意验证日期 |
 | [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | 后端启动指导过程的历史记录；保留当时的 Task 编号和操作证据 |
 | [session-logs/2026-12-07-知识库规则审计.md](session-logs/2026-12-07-知识库规则审计.md) | 本次知识库与规则审计记录 |
+| [session-logs/2026-12-07-专题文档质量整理.md](session-logs/2026-12-07-专题文档质量整理.md) | 本次专题文档审计、整理范围和验证记录 |
 
 ## 按任务选择阅读顺序
 

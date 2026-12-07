@@ -32,7 +32,7 @@
 2. 导入 `yshop-crm/sql/yshop-crm-open-source.sql`（约 11.8 MB，包含表结构与示例数据）
 3. 执行增量索引脚本 `yshop-crm/sql/migration/20261008_p0_crm_business_indexes.sql`
 
-> **当前状态**：数据库 `yshop-crm-open-source` 已存在，共 90 张表（含 16 张 CRM 业务表），增量索引已全部执行。详见表结构现状：
+> **历史验证状态（2026-11-15）**：数据库 `yshop-crm-open-source` 当时有 90 张表（含 16 张 CRM 业务表），增量索引已全部执行。当前状态未在本次重新核验。详见 [启动验证报告](startup-verification.md)：
 > - 字符集: `utf8mb4` ✅
 > - 排序规则: `utf8mb4_general_ci`（服务器默认 `utf8mb4_0900_ai_ci`）
 > - 引擎: InnoDB + Dynamic 行格式
@@ -61,8 +61,8 @@
 - `yshop.file-path`（文件与二维码保存目录；Windows 本机已设为 `D:/workspace/yshop-data/file/`，目录由学习者创建）
 - `yshop.tencent-lbs-key`（地图服务密钥，属于第三方密钥）
 
-> **已配置并验证**：本地 MySQL 凭据可连接目标数据库；具体凭据不记录在知识库中。
-> **Redis 配置不需修改**：host=127.0.0.1、port=6379、database=0、无密码，与运行环境一致；Task 4 实测 `PING` 返回 `PONG`。
+> **历史验证记录**：本机 MySQL 凭据在 2026-12-01 的 Task 4 中可连接目标数据库；具体凭据不记录在知识库中。该记录不代表当前复验。
+> Redis 的 host=127.0.0.1、port=6379、database=0、无密码在 2026-12-01 的 Task 4 中通过 `PING` 验证；启动前仍应核对当前运行环境。
 
 > ⚠ 以上配置文件中已存在数据库、微信、钉钉、企业微信、地图等密钥。**不要把真实密钥提交到版本库**，建议通过本地未跟踪的配置或环境变量覆盖。
 
@@ -76,8 +76,20 @@ mvn clean install package "-Dmaven.test.skip=true"
 
 `clean` 清除旧构建产物，`install` 按 Maven reactor 顺序构建并安装模块到本地仓库，`package` 打包；`-Dmaven.test.skip=true` 跳过测试执行及测试编译。成功时应得到 `yshop-server/target/yshop-server.jar`。
 
-Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am validate` 识别 41 个 reactor 项目并成功；上述构建反馈 `BUILD SUCCESS`。产物存在，大小 191,927,624 字节（约 183 MiB）。
+Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am validate` 识别 41 个 reactor 项目并成功；上述构建反馈 `BUILD SUCCESS`。产物存在，大小 191,927,624 字节（约 183 MiB）。验证日期为 2026-12-01，不代表当前环境复验。
 
+### 2.4 启动后端（2026-12-01 实测成功）
+
+入口类：`co.yixiang.yshop.server.YshopServerApplication`（`yshop-crm/yshop-server/src/main/java/co/yixiang/yshop/server/`）。
+
+- IDEA：运行 `YshopServerApplication`，并确认 Active profiles 为 `local` 或 `dev`。
+- PowerShell 命令行：
+  ```powershell
+  Set-Location 'D:\workspace\yshop-oa-crm\yshop-crm\yshop-server\target'
+  java -jar .\yshop-server.jar --spring.profiles.active=local
+  ```
+  jar 路径为 `yshop-crm/yshop-server/target/yshop-server.jar`。历史记录确认 Task 4 使用 `local` Profile 启动成功，Tomcat 监听 HTTP 48081（2026-12-01）；保持前台窗口以查看日志。
+- 启动后可检查 Swagger UI `/swagger-ui` 和 OpenAPI JSON `/v3/api-docs`。Druid、Actuator、Spring Boot Admin 等端点是否可用取决于实际 profile 配置。
 
 ### 2.5 Docker 部署（文件已确认，未实际执行）
 
@@ -121,69 +133,70 @@ pnpm install
 
 > `axios` 的 `baseURL` 由 `VITE_BASE_URL + VITE_API_URL` 拼接（`src/config/axios/config.ts`）。
 
-## 4. 启动后验证
+### 3.3 启动（命令已由 package.json 确认，前端未实测）
 
-1. 后端：访问 `http://localhost:48081/swagger-ui`，能看到接口文档即说明后端启动成功（`application-local.yaml` 端口 `48081`）。Task 4 实测 HTTP 状态码 `200`，页面成功打开（2026-12-01）。
-2. 前端：访问 `http://localhost:80`（`.env` 中 `VITE_PORT=80`），登录后能加载菜单即说明前后端连通。
-3. 验证码：`application-local.yaml` 中 `yshop.captcha.enable: false`（本地关闭），而前端 `.env.local` 中 `VITE_APP_CAPTCHA_ENABLE=true`。两者是否影响登录流程，**待验证**（以实际登录页为准）。
+在 `yshop-crm-vue/` 目录执行：
 
-## 5. 常见问题（已部分验证 ✅）
-
-| 现象 | 可能原因 | 排查方向 |
-|------|----------|----------|
-| 后端启动报数据源错误 | MySQL 地址、账号、库名与实际不一致 | 核对 `spring.datasource.dynamic.datasource.master` |
-| Redis 连接失败 | `application-dev.yaml` 配置了 Redis `password`，本地若未设置会失败 | 核对 `spring.data.redis.password` |
-| 前端登录后无菜单 | 菜单数据未导入，或 `system_menu.component` 与 `src/views/` 路径不一致 | 检查 `system_menu` 表与 `src/views/` |
-| 支付二维码无法生成 | `yshop.file-path` 目录不存在或无写入权限 | 确认目录存在，Windows 下改为有效路径 |
-| 定时任务未执行 | `spring.quartz.auto-startup` 在 dev 为 `false` | 本地开发按需开启 |
-| 启动后数据库表缺失 | 仅导入了全量脚本，未执行增量索引脚本 | 参考第 2.1 节第 3 点 |
-
-## 6. 注意事项
-
-1. 配置文件中包含多处明文密钥与账号，启动前不要将修改后的本地配置提交到版本库。
-2. 前端 `package.json` 中 `repository`、`bugs`、`homepage` 指向 `gitee.com/guchengwuyue/yshop-drink`（历史项目地址），与 `yshop-crm` 不一致，仅作参考。
-3. `application-dev.yaml` 中 `spring.quartz.auto-startup: false`，`application-local.yaml` 中为 `true`。如果本地开启定时任务，`customerAutoJob` 会按配置自动放入公海，请注意测试数据影响。
-4. 详细的测试执行方式见 [../testing/existing-tests.md](../testing/existing-tests.md)。CRM 模块当前没有单元测试。
-
-> 本地开发应使用 `.env.local`，**不要直接修改 `.env.dev` 指向线上地址**。
-
-### 3.3 启动（已确认）
-
-```bash
-npm run dev
+```powershell
+pnpm dev
 ```
 
-等价于 `package.json` 中的 `"dev": "vite"`。`npm run dev-server` 对应 `vite --mode dev`。
+该命令基于项目现有 pnpm 工作流；`package.json` 中 `dev` 脚本为 `vite`。本项目的前端启动和登录流程尚无实际验证记录。
 
-### 3.4 构建与检查（已确认）
+### 3.4 构建与检查命令（配置已确认，未表示已执行）
 
 | 命令 | 说明 |
 |------|------|
 | `pnpm build:local` | 本地构建（`--max_old_space_size=8192`） |
 | `pnpm build:dev` / `build:test` / `build:stage` / `build:prod` | 对应环境构建 |
-| `pnpm preview` | 先执行 `build:local`，再 `vite preview` |
+| `pnpm preview` | 执行本地构建后运行 Vite preview |
 | `pnpm ts:check` | `vue-tsc --noEmit` 类型检查 |
-| `pnpm lint:eslint` | `eslint --fix --ext .js,.ts,.vue ./src` |
+| `pnpm lint:eslint` | ESLint 检查脚本（含 `--fix`，执行会修改文件） |
 
-- 父 POM 使用 `flatten-maven-plugin` 统一 `revision`（当前 `2.1.3`），`install` 会将各子模块安装到本地仓库，启动 `yshop-server` 前需保证依赖模块已安装。
-- 父 POM 配置了 `huaweicloud`、`aliyunmaven` 两个 Maven 镜像仓库（见 `yshop-crm/pom.xml`）。
-- 注解处理器 `spring-boot-configuration-processor`、`lombok`、`mapstruct-processor` 已在父 POM 的 `annotationProcessorPaths` 中配置。
+### 3.5 前后端联通验证（尚未执行）
 
-### 2.4 启动（2026-12-01 实测成功）
+1. 确认后端在所选 profile 下启动，并核对 `.env.local` 的 `VITE_BASE_URL` 与 `VITE_API_URL`。
+2. 启动前端后访问 `.env` 配置的 Vite 开发端口（当前记录为 80）。
+3. 登录并检查菜单/API 请求；记录实际页面结果和浏览器网络状态。前端登录、验证码开关差异及前后端联调结果目前均待验证。
 
-入口类：`co.yixiang.yshop.server.YshopServerApplication`（`yshop-crm/yshop-server/src/main/java/co/yixiang/yshop/server/`）。
+> 后端 Swagger 在 2026-12-01 有 HTTP 200 验证记录；该历史结果不等同于本次或前端验证。
 
-- IDEA：直接运行 `YshopServerApplication`，并确认 Active profiles 为 `local` 或 `dev`。
-- PowerShell 命令行：
-  ```powershell
-  Set-Location 'D:\workspace\yshop-oa-crm\yshop-crm\yshop-server\target'
-  java -jar .\yshop-server.jar --spring.profiles.active=local
-  ```
-  jar 名称由 `<finalName>yshop-server</finalName>` 决定。Task 4 使用 `local` Profile 实测启动成功，Tomcat 监听 HTTP 48081，Spring Boot 日志报告启动成功（2026-12-01）。保持前台窗口打开以查看日志。
-- 启动后访问（路径均来自配置）：
-  - 接口文档（Swagger / Knife4j）：`/swagger-ui`，OpenAPI JSON 为 `/v3/api-docs`。
-  - Druid 监控：`/druid/*`（`stat-view-servlet` 已启用）。
-  - Actuator：`/actuator`（`application-dev.yaml` 中开放了全部端点，**生产环境需收紧**）。
-  - Spring Boot Admin：`/admin`（`spring.boot.admin.context-path`）。
+### 3.6 前端与后端配置说明
 
-> 注：管理端接口前缀为 `/admin-api`（前端 `VITE_API_URL` 与 CRM 接口清单一致）；`/app-api` 仅在回调放行规则中出现过，其它用户端接口是否统一使用该前缀，**待验证**。
+- 后端 Swagger：访问 `http://localhost:48081/swagger-ui`。Task 4 于 2026-12-01 实测 HTTP 200。
+- 前端地址：当前配置记录的 Vite 端口为 80；实际启动后以 Vite 输出地址为准。
+- 验证码：后端 `application-local.yaml` 记录为关闭，前端 `.env.local` 的 `VITE_APP_CAPTCHA_ENABLE` 记录为开启；其对登录流程的影响尚未实测。
+
+## 4. 常见问题
+
+| 现象 | 可能原因 | 排查方向 |
+|------|----------|----------|
+| 后端启动报数据源错误 | MySQL 地址、账号、库名与实际不一致 | 核对 `spring.datasource.dynamic.datasource.master` |
+| Redis 连接失败 | Redis 地址、密码或数据库编号不匹配 | 核对当前 profile 下 `spring.data.redis.*` |
+| 前端登录后无菜单 | 菜单数据未导入，或 `system_menu.component` 与页面路径不一致 | 对照菜单数据与 `src/views/` |
+| 支付二维码无法生成 | `yshop.file-path` 目录不存在或无写入权限 | 检查本机目录和权限 |
+| 定时任务未执行或影响数据 | Quartz 设置或任务规则 | 确认当前 profile 和任务配置后再运行 |
+| 数据库对象缺失 | 初始化或迁移未按预期完成 | 参照方案和验证报告；执行写操作前先确认目标库及备份 |
+
+## 5. 注意事项
+
+1. 配置文件可能含有数据库、微信及第三方密钥；不要输出或提交真实值。
+2. 前端 `package.json` 中仓库链接指向历史项目地址，仅作参考。
+3. 本地开发使用 `.env.local`；不要未经核对将 `.env.dev` 指向外部环境。
+4. Quartz 的 profile 配置可能启动自动任务，启动前确认其数据影响。
+5. 测试说明见 [../testing/existing-tests.md](../testing/existing-tests.md)；其 CRM 测试统计不是本次重新核验结果。
+
+## 6. Maven 构建补充说明
+
+- 父 POM 使用 `flatten-maven-plugin` 管理 `revision`；`install` 会安装 reactor 模块。
+- Maven 镜像及 Lombok、MapStruct 等注解处理器配置以当前父 POM 为准。
+
+## 7. Docker 与环境问题提示
+
+- Docker Compose、Dockerfile 与部署脚本仅做过静态检查，没有实际执行；端口和构建上下文问题参见 [startup-audit.md](startup-audit.md)，静态判断不是运行结果。
+- Dockerfile 基础镜像为 JRE 21，而本地 Maven 编译目标为 Java 17；容器运行兼容性未实测。
+- Windows 文件存储目录历史值由学习者反馈，启动前应核对当前配置和目录。
+
+### 7.1 端口被占用
+
+当前文档记录 `.env` 的 `VITE_PORT=80`，不是本次运行验证结果。若启动时端口冲突，先查明占用情况；调整本地端口前确认不会覆盖共享配置，并同步检查访问地址。

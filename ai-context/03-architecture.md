@@ -54,6 +54,16 @@ CrmContractController  POST /crm/contract/create
 
 | 依赖模块 | 源码中的使用点 |
 |----------|----------------|
+| `yshop-module-system-biz` | 用户/部门查询、短信与邮件服务（见文末依赖清单） |
+| `yshop-module-pay-biz` | 商户配置与支付框架 |
+| `yshop-module-product-biz` | 商城商品和商品属性，用于合同/商机产品 |
+| `yshop-module-message-biz` | 微信模板消息 |
+| `yshop-spring-boot-starter-security` | 当前登录用户与安全注解 |
+| `yshop-spring-boot-starter-redis`、`yshop-spring-boot-starter-mq` | Redis 工具与 Redis Stream 消费者 |
+| `yshop-spring-boot-starter-biz-tenant` | `@TenantIgnore` 多租户忽略 |
+| `yshop-spring-boot-starter-excel` | 客户导出 |
+
+> 以上依赖名称和使用点来自后文已有静态源码索引；详细类名见 `backend/module-list.md`。该表不代表对运行期行为的验证。
 
 ## 3. 认证与鉴权
 
@@ -78,6 +88,13 @@ CrmContractController  POST /crm/contract/create
 
 | 项 | 实现 |
 |----|------|
+| ORM | MyBatis-Plus，`BaseMapperX<DO>` 扩展（`yshop-spring-boot-starter-mybatis`） |
+| 数据源 | `dynamic-datasource` + Druid，主库 `master`，从库 `slave`（`lazy: true`） |
+| 主键 | `mybatis-plus.global-config.db-config.id-type: NONE`（智能模式）；DO 上的 `@KeySequence` 仅对 Oracle/PG 等有效，MySQL 无需 |
+| 逻辑删除 | `logic-delete-value: 1`、`logic-not-delete-value: 0`，DO 字段 `deleted` |
+| 多表关联 | `mybatis-plus-join`（如 `CrmContractMapper.selectContractTop`） |
+| 加密 | `mybatis-plus.encryptor.password` 已配置；具体值不记录 |
+| 自定义 XML | `yshop-module-crm-biz/src/main/resources/mapper/crmcustomer/CrmCustomerMapper.xml` |
 
 ## 6. 异步与定时
 
@@ -127,21 +144,4 @@ CrmContractController  POST /crm/contract/create
 - `CrmContractServiceImpl#updateAfter` 中分布式锁的释放与 `tryLock` 失败分支的处理，需对照源码确认。
 - `yshop-crm-vue/src/views/crm/` 中带 `2`、`3` 后缀的页面（如 `crmcontract/index2.vue`、`ContractForm2.vue`）是否仍在菜单中使用，待验证。
 
-| ORM | MyBatis-Plus，`BaseMapperX<DO>` 扩展（`yshop-spring-boot-starter-mybatis`） |
-| 数据源 | `dynamic-datasource` + Druid，主库 `master`，从库 `slave`（`lazy: true`） |
-| 主键 | `mybatis-plus.global-config.db-config.id-type: NONE`（智能模式）；DO 上的 `@KeySequence` 仅对 Oracle/PG 等有效，MySQL 无需 |
-| 逻辑删除 | `logic-delete-value: 1`、`logic-not-delete-value: 0`，DO 字段 `deleted` |
-| 多表关联 | `mybatis-plus-join`（如 `CrmContractMapper.selectContractTop`） |
-| 加密 | `mybatis-plus.encryptor.password` 已配置（**值不记录**） |
-| 自定义 XML | `yshop-module-crm-biz/src/main/resources/mapper/crmcustomer/CrmCustomerMapper.xml` |
-
-| `yshop-module-system-biz` | 用户、部门（`AdminUserApi`、`AdminUserService`）、短信/邮件（`SmsSendService`、`MailSendService`） |
-| `yshop-module-pay-biz` | 商户配置（`MerchantDetailsService`）、支付框架（`PayServiceManager`） |
-| `yshop-module-product-biz` | 商品与商品属性（`StoreProductMapper`、`StoreProductAttrValueMapper`，用于合同/商机产品） |
-| `yshop-module-message-biz` | 微信模板消息（`WeixinNoticeProducer`、`WechatTempateEnum`） |
-| `yshop-spring-boot-starter-security` | 登录用户（`SecurityFrameworkUtils.getLoginUserId()`） |
-| `yshop-spring-boot-starter-redis` | `RedisUtil`（定时任务读取参数） |
-| `yshop-spring-boot-starter-mq` | Redis Stream 消费者基类 |
-| `yshop-spring-boot-starter-biz-tenant` | 多租户忽略（`@TenantIgnore`） |
-| `yshop-spring-boot-starter-excel` | 客户导出（`ExcelUtils.write`，`CrmCustomerController`） |
 | `alibaba-dingtalk-service-sdk`、`dingtalk` | 依赖已声明，CRM 源码中未检索到调用（**待验证**） |

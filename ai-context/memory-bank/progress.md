@@ -54,11 +54,6 @@
 - ✅ Redis 连接验证 — PING → PONG，端口 6379，无密码
 - ✅ Spring Boot 配置一致性确认 — MySQL 和 Redis 连接参数与环境一致
 
-未完成事项：
-- 运行期行为（支付回调、定时任务执行结果等）尚未验证
-- 部分前端页面后缀带 `2`、`3` 的页面是否仍在菜单中使用，待验证
-- 后续任务：启动前端 → 登录验证
-
 ### Phase 4: 后端构建与启动（已完成 ✅ 2026-12-01）
 - ✅ Java 17.0.12；Maven 3.9.11，Maven 使用 Java 17.0.12
 - ✅ `mvn help:evaluate -Dexpression=maven.compiler.source` 输出 `17`
@@ -70,6 +65,11 @@
 - ✅ Tomcat 监听 HTTP 48081；Swagger UI `/swagger-ui` HTTP 状态码 200
 - ✅ 学习者反馈 Windows 文件目录为 `D:/workspace/yshop-data/file/` 且目录已创建
 - ⚠️ 构建跳过测试；前端登录流程和其它业务接口尚未验证
+
+### 后续待验证事项（阶段 3～4）
+- 支付回调、定时任务执行效果及其它运行期业务行为尚未验证。
+- 部分带 `2`、`3` 后缀的前端页面是否仍有使用场景，静态菜单检查见 `frontend/module-list.md`；运行期入口未验证。
+- Task 5 前端启动及登录验证尚未开始。
 
 ### 当前任务编号约定
 - Task 0～Task 4：按当前启动流程安排已完成。
