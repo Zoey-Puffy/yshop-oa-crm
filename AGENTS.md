@@ -1,0 +1,40 @@
+# YShop OA / CRM 项目规则
+
+本规则适用于整个仓库。若某个子模块另有适用的 `AGENTS.md`，处理该模块时一并遵循其细化规则。
+
+## 项目概览
+
+本仓库面向企业 OA 和 CRM，已有知识库重点覆盖线索、客户、商机、合同、审批、回款和本地启动。`yshop-crm/` 是 Java 17、Spring Boot 3、MyBatis-Plus 的 Maven 多模块后端，使用 MySQL 和 Redis。`yshop-crm/yshop-server/` 聚合启动，`yshop-crm/yshop-module-crm/` 承载 CRM 业务，框架、系统、基础设施和支付等由各自模块提供。`yshop-crm-vue/` 是 Vue 3、TypeScript、Vite、Element Plus 管理端。
+
+## 协作与开发
+
+- 默认采用教学协作。先解释任务和相关知识点，定向查看资料，给出一个有明确验收结果的步骤。等待学习者操作并反馈，检查并解释结果，经确认后再推进下一步。
+- 学习者明确要求执行时，在已授权范围内完成工作。未经明确授权，不得修改配置、安装或卸载软件、启停或重启服务、写入或删除数据库数据、自动修复错误或代做学习操作。验收标准本身不构成执行或部署授权。纯分析任务保持业务代码只读。
+- 先理解任务并按需加载上下文，再定位实际代码、分析实现和调用关系、执行获授权的操作、验证结果并判断是否沉淀。沿用现有架构、命名、编码方式和依赖，未经确认勿引入新技术方案或改动无关模块。
+- 涉及 Java、XML、Maven POM 时，遵循 Controller → Service → Mapper 分层，沿用 MyBatis-Plus，未经确认勿迁移到 JPA。新增业务逻辑须考虑参数校验和异常处理，并优先补充 JUnit 测试。接口变更须核对前端调用方和现有契约。
+- 编译、启动和调试按 `ai-context/development/startup-guide.md` 定向查阅，测试按 `ai-context/testing/existing-tests.md` 选择受影响模块的验证。避免把有自动修复的检查命令当成只读操作。汇报实际变更、实现、验证结果及知识库更新判断。
+- 搜索限定到相关目录和文件。默认跳过 `.clineignore` 所列的依赖、构建产物、IDE 状态、日志、缓存、临时文件和大型导出物。跳过含凭据的文件或片段，禁止读取、复制或记录密钥、令牌和密码。
+
+## 按任务加载上下文
+
+`ai-context/` 是 Cline 与 Codex 共用的知识库，`ai-context/README.md` 是文档索引，`ai-context/01-project-overview.md` 是项目概览，`ai-context/memory-bank/` 是长期上下文。复杂任务先看索引，再按下表定向查阅。简单任务可直接查看适用规则和相关实现。Codex 通过本文件获取指引，表中资料须按需主动读取。不得为恢复上下文而全量读取长期记忆或重扫仓库。
+
+| 任务 | 建议读取顺序 |
+| --- | --- |
+| 项目整体理解、结构分析或核心入口定位 | `ai-context/01-project-overview.md` → `ai-context/02-project-structure.md`；已知目标模块时直接从结构文档定位。 |
+| 模块与调用链、架构分析或重构 | `ai-context/02-project-structure.md` → `ai-context/03-architecture.md` → 对应的 `ai-context/backend/module-list.md` 或 `ai-context/frontend/module-list.md`。重构时追加 `ai-context/memory-bank/decisions.md`，核对实际依赖、调用方和影响范围。 |
+| 新功能开发 | 相关模块清单 → `ai-context/03-architecture.md` 的相关约束 → 按需查 `ai-context/backend/core-business-flow.md`、`ai-context/backend/database-tables.md` 或前后端接口映射。 |
+| Bug 定位和修复 | 按结构和模块定位入口 → 按问题查 `ai-context/backend/api-inventory.md`、`ai-context/frontend/page-api-mapping.md` 或相关专题的已知问题和验证记录 → 定向核对实际调用链。 |
+| 性能优化 | `ai-context/03-architecture.md` → `ai-context/backend/database-tables.md` 或 `ai-context/frontend/page-api-mapping.md` → 受影响代码和实际性能证据。 |
+| 代码审查 | 先看变更和本文件，再查涉及的架构、前后端契约及 `ai-context/testing/existing-tests.md`，按风险扩大范围。 |
+| 项目应用启动、配置或联调 | `ai-context/memory-bank/activeContext.md` → `ai-context/development/startup-guide.md` → `ai-context/development/startup-verification.md`。遇到环境差异时再查技术上下文或历史审计。 |
+| Codex/Cline 规则迁移或 CLI 配置审查 | `ai-context/README.md` 的开发规范、决策与会话记录 → 按需读取迁移报告、首次会话验收或 CLI 配置审查。验收分别记录启动指令可见性、CLI 原生规则发现与注入、受信任项目的配置加载结果。 |
+| 历史任务恢复 | `ai-context/memory-bank/activeContext.md` → `ai-context/memory-bank/progress.md` → 按需读取 `ai-context/memory-bank/decisions.md` 及相关专题或会话记录。先确认任务编号、已完成事项和下一步。 |
+| 长期上下文更新 | 先读 `ai-context/README.md` 的维护说明，再查看本次受影响的专题和记忆条目及其证据。 |
+
+## 长期上下文维护
+
+- 稳定背景和设计模式分别查 `ai-context/01-project-overview.md`、`ai-context/03-architecture.md`。在 `ai-context/memory-bank/activeContext.md` 维护当前状态和下一步，在 `ai-context/memory-bank/progress.md` 维护里程碑及待办，在 `ai-context/memory-bank/techContext.md` 维护技术环境和验证日期，在 `ai-context/memory-bank/decisions.md` 维护已确认的长期决策。已知问题和可复用解法写入对应专题，单次过程留在会话记录。
+- 会话收尾时定向检查知识库和项目进度。只有出现可复用发现、重要架构或决策变动、问题解法、验证证据或进度变化时，才更新对应长期文档。保留有效历史并避免重复。区分 AI 实际验证、学习者亲自实测或反馈、源码或配置推断、待验证及未完成事项。以现行源码、相关配置和带日期的验证证据核对冲突。正式决策须经学习者确认，决策替代时保留原条目并记录理由。
+- 新增、删除、移动或重命名知识文档，或改变索引中的用途和状态时，定向检查并同步 `ai-context/README.md`。完成后端或前端启动验证、前后端联调、整体启动流程等重要阶段时做完整审计。日常可每完成 5～10 个任务或每月轻量复查，先到者为准。
+- 每次完成会话，在 `ai-context/session-logs/` 写一份 `YYYY-MM-DD-简短中文任务描述.md`，分析或配置会话也做简要记录，同一会话只归档一次。参照 `.clinerules/02-session-logging.md` 写明目标、过程与决策、文件变更、技术知识、实际验证、未解决事项和完成状态。只记录有据可查的内容，使用中文和仓库相对路径。汇报日志路径及未验证事项。遇到用户限定只读或禁止写日志时，说明未归档原因。
