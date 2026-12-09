@@ -60,13 +60,14 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [../AGENTS.md](../AGENTS.md) | Codex 仓库级规则、按任务加载上下文及维护约定 |
 | [../.clinerules/00-global.md](../.clinerules/00-global.md) | 全局开发、教学协作、权限及知识库维护规则 |
 | [../.clinerules/01-backend.md](../.clinerules/01-backend.md) | Java、XML、Maven 后端开发规则 |
-| [../.clinerules/02-session-logging.md](../.clinerules/02-session-logging.md) | Cline 会话记录格式、内容与归档规则；实际路径为项目根目录 `.clinerules/02-session-logging.md` |
+| [../.clinerules/02-session-logging.md](../.clinerules/02-session-logging.md) | Cline 与 Codex 共用的会话记录内容、每日编号、冲突处理及创建后验证规则 |
 | [Codex 规则与上下文迁移](session-logs/2026-12-09-Codex规则与上下文迁移.md) | 规则映射、共享知识库复用及迁移时的静态验证 |
 | [Codex 规则迁移后首次会话验收](session-logs/2026-12-09-Codex规则迁移后首次会话验收.md) | 启动指令可见性、按需读取及 Task 5 恢复结果 |
 | [Codex 项目配置只读兼容性审查](session-logs/2026-12-09-Codex项目配置只读兼容性审查.md) | 0.172.0 配置兼容性、项目层过滤和主目录故障实测 |
 | [Codex 迁移收尾与复验](session-logs/2026-12-09-Codex迁移收尾与复验.md) | 获准调整、严格配置加载及原生规则发现的复验证据 |
 | [Codex 迁移正常用户环境最终验收](session-logs/2026-12-09-Codex迁移正常用户环境最终验收.md) | 正常 Windows 会话的配置加载、模型回复和权限验收 |
 | [Codex 迁移知识库遗留整理](session-logs/2026-12-10-Codex迁移知识库遗留整理.md) | 启动任务编号、历史证据口径和业绩接口条目的定向整理 |
+| [Codex会话日志编号规则同步](session-logs/2026-12-10-01-Codex会话日志编号规则同步.md) | Codex 项目规则同步和按新编号首次归档的验证记录 |
 | [memory-bank/decisions.md](memory-bank/decisions.md) | 经确认的长期开发、环境与协作决策及其依据；AI 建议或未确认选择不作为正式决定 |
 
 ### 当前任务进度与长期上下文
