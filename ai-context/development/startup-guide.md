@@ -109,6 +109,8 @@ Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am va
 
 ## 3. 前端启动
 
+本节是现行 Task 5（启动并验证 Vue 前端）的操作指引。Task 5 尚未开始，前端启动和登录联调均待实测。
+
 ### 3.1 安装依赖（已确认）
 
 在 `yshop-crm-vue/` 目录执行：

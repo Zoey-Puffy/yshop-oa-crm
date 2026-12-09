@@ -167,7 +167,8 @@
 
 | HTTP | 路径 | 方法 | Service 方法 | 用途 | 前端调用 |
 |------|------|------|--------------|------|----------|
-| GET | `/crm/analysis-achievement/sales?relation=` | `getSales`（`relation` 默认 `my`） | `AchievementService.getSales` | 销售简报 | `Home/components/echart/index.vue`（引用 `AchievementApi`，具体方法待验证） |
+| GET | `/crm/analysis-achievement/sales?relation=` | `getSales`（`relation` 默认 `my`） | `AchievementService.getSales` | 销售简报 | 前端调用待确认 |
+
 ### 9.5 业绩目标（`CrmAchievementController`，`/crm/achievement`）
 
 | HTTP | 路径 | 方法 | 权限 | 用途 | 前端调用 |
@@ -178,10 +179,8 @@
 | GET | `/crm/achievement/get?id=` | `getAchievement` | `crm:achievement:query` | 业绩目标详情 | 调用页面待验证 |
 | GET | `/crm/achievement/depts?type=&year=` | `getDeptsAchievement` | `crm:achievement:query` | 部门业绩列表 | `crmachievement/index.vue` |
 | GET | `/crm/achievement/page` | `getAchievementPage` | `crm:achievement:query` | 员工业绩分页 | `crmachievement/index.vue` |
-| GET | `/crm/achievement/count?type=&year=&month=` | `getAchievementCount` | 无 `@PreAuthorize` | 业绩统计（首页图表） | `Home/components/echart/index.vue`（具体方法待验证） |
-| GET | `/crm/achievement/detailCount` | `getAchievementDetailCount` | 无 `@PreAuthorize` | 员工业绩明细 | `crmachievement/index.vue`（调用细节待验证） |
-| GET | `/crm/achievement/count?type=&year=&month=` | `getAchievementCount` | 无 `@PreAuthorize` | 业绩统计（首页图表） | `Home/components/echart/index.vue`（具体方法待验证） |
-| GET | `/crm/achievement/detailCount` | `getAchievementDetailCount` | 无 `@PreAuthorize` | 员工业绩明细 | `crmachievement/index.vue`（调用细节待验证） |
+| GET | `/crm/achievement/count?type=&year=&month=` | `getAchievementCount` | 无 `@PreAuthorize` | 业绩统计（首页图表） | `Home/components/echart/index.vue` 调用 `AchievementApi.achievementCount`（源码确认） |
+| GET | `/crm/achievement/detailCount` | `getAchievementDetailCount` | 无 `@PreAuthorize` | 员工业绩明细 | 已定义 `AchievementApi.getAchievementDetail`，源码中未找到页面调用 |
 
 ## 10. 在线支付（`PayController`，`/crm/order`）
 
@@ -212,7 +211,7 @@
 
 1. `/crm/clues/createCustomer` 的线索转客户实现，需确认是否由其它接口或定时任务承担。
 2. `/crm/order/notify/payBack{detailsId}.json` 回调地址与第三方商户后台配置是否一致（源码中 `{detailsId}` 无分隔符）。
-3. `/crm/achievement/count`、`/crm/achievement/detailCount`、`/crm/analysis-achievement/sales` 在前端的具体调用方法及页面覆盖。
+3. 业绩接口的运行结果待验证。`/crm/achievement/count` 的首页图表调用已由源码确认，`/crm/achievement/detailCount` 的页面入口及 `/crm/analysis-achievement/sales` 的前端调用仍待确认。
 4. `customerNum`、`notRecordDay`、`notSuccessDay` 三个 Redis key 的前缀与 `RedisUtil` 实现（未读取 `RedisUtil` 源码）。
 5. 历史 SQL 日志中出现过 `/admin-api/crm/analysis-rank/contract`，当前 CRM 源码中无 `Rank*` 类，排行接口是否已删除，待确认。
 

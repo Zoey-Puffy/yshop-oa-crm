@@ -66,6 +66,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [Codex 项目配置只读兼容性审查](session-logs/2026-12-09-Codex项目配置只读兼容性审查.md) | 0.172.0 配置兼容性、项目层过滤和主目录故障实测 |
 | [Codex 迁移收尾与复验](session-logs/2026-12-09-Codex迁移收尾与复验.md) | 获准调整、严格配置加载及原生规则发现的复验证据 |
 | [Codex 迁移正常用户环境最终验收](session-logs/2026-12-09-Codex迁移正常用户环境最终验收.md) | 正常 Windows 会话的配置加载、模型回复和权限验收 |
+| [Codex 迁移知识库遗留整理](session-logs/2026-12-10-Codex迁移知识库遗留整理.md) | 启动任务编号、历史证据口径和业绩接口条目的定向整理 |
 | [memory-bank/decisions.md](memory-bank/decisions.md) | 经确认的长期开发、环境与协作决策及其依据；AI 建议或未确认选择不作为正式决定 |
 
 ### 当前任务进度与长期上下文
@@ -75,7 +76,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [memory-bank/activeContext.md](memory-bank/activeContext.md) | 当前阶段、已完成事项和下一步工作；快速了解当前状态 |
 | [memory-bank/progress.md](memory-bank/progress.md) | 阶段性进度和已完成任务记录 |
 | [memory-bank/techContext.md](memory-bank/techContext.md) | 已记录的工具版本、环境和技术上下文；环境状态应注意验证日期 |
-| [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | 后端启动指导过程的历史记录；保留当时的 Task 编号和操作证据 |
+| [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | 2026-12-01 后端 Task 4 的启动指导与验证记录，日志编号与现行编号一致 |
 | [session-logs/2026-12-07-知识库规则审计.md](session-logs/2026-12-07-知识库规则审计.md) | 本次知识库与规则审计记录 |
 | [session-logs/2026-12-07-专题文档质量整理.md](session-logs/2026-12-07-专题文档质量整理.md) | 本次专题文档审计、整理范围和验证记录 |
 | [session-logs/2026-12-07-memory-bank决策记录初始化.md](session-logs/2026-12-07-memory-bank决策记录初始化.md) | 本次决策候选审查、确认过程和文件初始化记录 |
