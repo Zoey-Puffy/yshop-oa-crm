@@ -56,12 +56,12 @@ AI 知识库已建立，12 份文档已就绪。本地开发环境已准备完�
 ## 当前进度
 
 - Task 0～Task 4：按当前任务约定已完成。后端构建与启动的具体验证结果见 `development/startup-verification.md`；该记录日期为 2026-12-01，不代表本次重新验证。
-- Task 5：启动并验证 YShop CRM Vue 前端，尚未开始。
+- Task 5 已同步前端锁文件。2026-12-11 核对锁文件仍为 `6.0` 格式，已记录 `vue3-print-nb@0.1.4`，项目 `node_modules` 待冻结安装生成。
 - 前端启动和前后端登录流程尚未执行。
 
 ## 下一步
 
-下一步为 Task 5：按当前任务安排，在 `yshop-crm-vue/` 下启动并验证 Vue 前端；具体操作前阅读 `development/startup-guide.md`，并按教学协作方式逐步执行。前后端登录联调状态待后续任务确认。
+Task 5 下一步是在 `yshop-crm-vue/` 下执行 `pnpm install --frozen-lockfile`，验证依赖实际安装，再按 `development/startup-guide.md` 逐步启动前端并验证登录联调。
 
 ## 注意事项
 

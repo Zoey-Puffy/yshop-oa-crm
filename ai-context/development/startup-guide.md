@@ -12,7 +12,7 @@
 | MySQL | 8 | **8.0.45** ✅ | `README.md`、`docker-compose.yml`（`mysql:8`） |
 | Redis | 6+ | **6.2.24** ✅（Docker 容器 `yshop-redis`） | `README.md`、`docker-compose.yml`（`redis:6-alpine`） |
 | Node.js | 16+（`engines.node >= 16.0.0`） | **24.16.0** ✅ | `yshop-crm-vue/package.json` |
-| pnpm | 8.6+（`engines.pnpm >= 8.6.0`） | **12.18.0** ✅ | `yshop-crm-vue/package.json` |
+| pnpm | `engines.pnpm >= 8.6.0`，前端当前在 `packageManager` 固定 `8.15.9` | 固定版本前核得 **12.18.0**，其冻结安装不兼容 `6.0` 格式锁文件 | `yshop-crm-vue/package.json`、`yshop-crm-vue/pnpm-lock.yaml` |
 | Docker Desktop | — | **29.9.3** ✅（用于运行 Redis） | — |
 | IDE | 后端 IntelliJ IDEA；前端 VS Code | **IntelliJ IDEA 2026.1** ✅ | `README.md` |
 
@@ -109,14 +109,22 @@ Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am va
 
 ## 3. 前端启动
 
-本节是现行 Task 5（启动并验证 Vue 前端）的操作指引。Task 5 尚未开始，前端启动和登录联调均待实测。
+本节是现行 Task 5（启动并验证 Vue 前端）的操作指引。前端锁文件已同步，依赖安装、前端启动和登录联调仍待验证。
 
-### 3.1 安装依赖（已确认）
+### 3.1 安装依赖（待验证）
 
-在 `yshop-crm-vue/` 目录执行：
+先在 `yshop-crm-vue/` 目录执行 `pnpm --version`，确认项目选中的版本为 `8.15.9`。仓库锁文件的 `lockfileVersion` 为 `6.0`，是 pnpm 8 采用的格式。[pnpm 8 发布说明](https://github.com/pnpm/pnpm/releases/tag/v8.0.0)
+
+2026-12-10，学习者在固定 pnpm 版本前反馈 `ERR_PNPM_BROKEN_LOCKFILE`，报错指出当前 pnpm 支持 `9.x` 格式。固定版本后，冻结安装推进到依赖声明校验并报 `ERR_PNPM_OUTDATED_LOCKFILE`。逐项核对后确认，`package.json` 声明了合同打印依赖 `vue3-print-nb: ^0.1.4`，现有锁文件缺少这一项。
+
+如遇锁文件差异，先执行 `pnpm install --lockfile-only --no-frozen-lockfile` 同步锁文件，并核对 `git diff -- pnpm-lock.yaml`。学习者已执行该命令。2026-12-11 复核时，锁文件仍为 `6.0` 格式，新增了 `vue3-print-nb` 的声明和 `0.1.4` 解析条目。
+
+`--lockfile-only` 同步锁文件，下载的包可进入 pnpm 的共享存储，项目下的 `node_modules` 待实际安装生成。[pnpm 安装参数](https://pnpm.io/cli/install#--lockfile-only)
+
+锁文件同步后，在 `yshop-crm-vue/` 目录执行冻结安装，确认命令完成并生成 `yshop-crm-vue/node_modules/`。
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 > `package.json` 中的 `i` 脚本即 `pnpm install`。
