@@ -141,7 +141,9 @@ pnpm install --frozen-lockfile
 | `VITE_APP_TENANT_ENABLE` | 是否启用多租户 | `.env` 中为 `false` |
 | `VITE_APP_CAPTCHA_ENABLE` | 是否启用验证码 | `.env` 与 `.env.local` 中均为 `true` |
 
-> `axios` 的 `baseURL` 由 `VITE_BASE_URL + VITE_API_URL` 拼接（`src/config/axios/config.ts`）。
+管理端通过浏览器直连后端。`src/config/axios/config.ts` 将 `VITE_BASE_URL` 与 `VITE_API_URL` 拼为 Axios 的 `baseURL`，`vite.config.ts` 的 `server.proxy` 处于注释状态。默认执行 `pnpm dev` 时，API 基地址为 `http://localhost:48081/admin-api`，与 Spring Boot `local` 配置的端口及管理接口前缀一致。后端在 `YshopWebAutoConfiguration` 中注册了 `CorsFilter`。
+
+`pnpm dev-server` 执行 `vite --mode dev`，使用 `.env.dev` 中的外部后端地址。联调本机后端时使用 `pnpm dev`。这些地址以未通过启动环境覆盖 `VITE_BASE_URL` 或 `VITE_API_URL` 为前提。
 
 ### 3.3 启动（命令已由 package.json 确认，前端未实测）
 
@@ -167,7 +169,7 @@ pnpm dev
 
 1. 确认后端在所选 profile 下启动，并核对 `.env.local` 的 `VITE_BASE_URL` 与 `VITE_API_URL`。
 2. 启动前端后访问 `.env` 配置的 Vite 开发端口（当前记录为 80）。
-3. 登录并检查菜单/API 请求；记录实际页面结果和浏览器网络状态。前端登录、验证码开关差异及前后端联调结果目前均待验证。
+3. 在浏览器开发者工具的 Network 面板查看 API 请求的 `Request URL`。本地登录请求应发往 `http://localhost:48081/admin-api/system/auth/login`。记录请求状态及页面结果，分别验证地址、跨域响应和登录流程。
 
 > 后端 Swagger 在 2026-12-01 有 HTTP 200 验证记录；该历史结果不等同于本次或前端验证。
 
