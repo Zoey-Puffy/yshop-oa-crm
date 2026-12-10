@@ -68,6 +68,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [Codex 迁移正常用户环境最终验收](session-logs/2026-12-09-Codex迁移正常用户环境最终验收.md) | 正常 Windows 会话的配置加载、模型回复和权限验收 |
 | [Codex 迁移知识库遗留整理](session-logs/2026-12-10-Codex迁移知识库遗留整理.md) | 启动任务编号、历史证据口径和业绩接口条目的定向整理 |
 | [Codex会话日志编号规则同步](session-logs/2026-12-10-01-Codex会话日志编号规则同步.md) | Codex 项目规则同步和按新编号首次归档的验证记录 |
+| [前端环境与启动记录查询](session-logs/2026-12-10-02-前端环境与启动记录查询.md) | 前端工具链、前后端端口及历史启动问题的文档核对 |
 | [memory-bank/decisions.md](memory-bank/decisions.md) | 经确认的长期开发、环境与协作决策及其依据；AI 建议或未确认选择不作为正式决定 |
 
 ### 当前任务进度与长期上下文

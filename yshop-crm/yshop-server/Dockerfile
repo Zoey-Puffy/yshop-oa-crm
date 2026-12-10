@@ -17,7 +17,7 @@ ENV JAVA_OPTS="-Xms512m -Xmx512m -Djava.security.egd=file:/dev/./urandom"
 ENV ARGS=""
 
 ## 暴露后端项目的 48080 端口
-EXPOSE 48080
+EXPOSE 48081
 
 ## 启动后端项目
 CMD java ${JAVA_OPTS} -jar app.jar $ARGS
