@@ -61,6 +61,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [requirements/01-候选需求与优先级.md](requirements/01-候选需求与优先级.md) | Phase 3-2 的六项候选、源码依据、相对比较及学习者确认的三项独立实践 |
 | [requirements/02-需求确认清单.md](requirements/02-需求确认清单.md) | Phase 3-3 已确认的三项需求编号、冻结范围、现状依据与业务规则 |
 | [REQ-001 中文需求文档](requirements/REQ-001/需求文档-CN.md) · [测试数据](requirements/REQ-001/测试数据.md) | Phase 3-4 商机逾期跟进清单的业务规则、页面与权限、验收条件和可重复构造的测试数据 |
+| [REQ-002 中文需求文档](requirements/REQ-002/需求文档-CN.md) · [测试数据](requirements/REQ-002/测试数据.md) | Phase 3-5 本人合同 Excel 导出的筛选、授权、行列口径、容量边界、验收条件和测试数据 |
 
 ### 开发规范、决策与会话记录
 
@@ -104,6 +105,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | 查询 CRM 候选和选题结果 | `requirements/01-候选需求与优先级.md`，需要追溯现状时查 `requirements/00-项目业务现状分析.md` |
 | 核对 CRM 需求边界与确认状态 | `requirements/02-需求确认清单.md` |
 | 设计或验收 REQ-001 商机逾期跟进清单 | [中文需求文档](requirements/REQ-001/需求文档-CN.md) → [测试数据](requirements/REQ-001/测试数据.md) |
+| 设计或验收 REQ-002 按筛选条件导出我的合同 | [中文需求文档](requirements/REQ-002/需求文档-CN.md) → [测试数据](requirements/REQ-002/测试数据.md) |
 | 修改后端接口或业务 | `backend/module-list.md`、`backend/api-inventory.md`，再按需阅读 `backend/core-business-flow.md` 与 `backend/database-tables.md` |
 | 修改前端页面或 API 调用 | `frontend/module-list.md`、`frontend/page-api-mapping.md`，必要时对照 `backend/api-inventory.md` |
 | 启动或验证项目 | 先查 `memory-bank/progress.md` 和 `memory-bank/activeContext.md`，操作参考 `development/startup-guide.md`，实测证据查 `development/startup-verification.md` 和相关会话日志 |
