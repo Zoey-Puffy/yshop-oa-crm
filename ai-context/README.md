@@ -53,11 +53,12 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 |------|------|
 | [testing/existing-tests.md](testing/existing-tests.md) | 后端现有测试、测试基类和规范，以及前端检查方式；编写测试前阅读 |
 
-### 业务现状分析
+### 业务现状与需求候选
 
 | 文档 | 用途 |
 |------|------|
 | [requirements/00-项目业务现状分析.md](requirements/00-项目业务现状分析.md) | Phase 3-1 对 CRM 主线、前后端契约、权限和测试的核查，含客户成员迁移与在线回款的现行源码依据 |
+| [requirements/01-候选需求与优先级.md](requirements/01-候选需求与优先级.md) | Phase 3-2 的六项候选、源码依据、相对比较及学习者确认的三项独立实践 |
 
 ### 开发规范、决策与会话记录
 
@@ -98,6 +99,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 |----------|--------------|
 | 初次了解项目或架构 | 本 README、`01-project-overview.md`、`02-project-structure.md`、`03-architecture.md` |
 | 分析当前 CRM 业务 | `requirements/00-项目业务现状分析.md`，再按对应证据查看业务专题和源码 |
+| 查询 CRM 候选和选题结果 | `requirements/01-候选需求与优先级.md`，需要追溯现状时查 `requirements/00-项目业务现状分析.md` |
 | 修改后端接口或业务 | `backend/module-list.md`、`backend/api-inventory.md`，再按需阅读 `backend/core-business-flow.md` 与 `backend/database-tables.md` |
 | 修改前端页面或 API 调用 | `frontend/module-list.md`、`frontend/page-api-mapping.md`，必要时对照 `backend/api-inventory.md` |
 | 启动或验证项目 | 先查 `memory-bank/progress.md` 和 `memory-bank/activeContext.md`，操作参考 `development/startup-guide.md`，实测证据查 `development/startup-verification.md` 和相关会话日志 |
