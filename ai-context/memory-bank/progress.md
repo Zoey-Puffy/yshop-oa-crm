@@ -1,12 +1,20 @@
-已完成的功能：
+# 项目正式阶段与开发进度
 
-### Phase 1: AI 知识库（已完成）
+本文件是正式任务编号、阶段划分和实际执行进度的唯一权威来源。参考教程提供操作说明，验证报告和会话日志提供有日期的证据。阶段状态与具体验证结果分别记录，维护约定见[项目规则](../../AGENTS.md#正式阶段管理)。
+
+## Phase 1：AI 知识库（已完成）
 - AI 知识库 12 份文档已创建（位于 ai-context/）
 - 接口清单章节顺序已修正（§10 移到了 §11 之前）
 - README 路径错误已修复
 - 所有检查已通过
+- 知识库为静态文档，无需测试
+- 文档路径验证通过
 
-### Phase 2: 本地开发环境准备（已完成 ✅）
+## Phase 2：本地开发环境搭建与运行验证（待整体验收）
+
+Phase 2-1 至 Phase 2-4 的阶段状态均为已完成，其中 Phase 2-4 由学习者明确确认。数据库、Redis 和后端已有运行证据。整体验收仍缺前端冻结安装、Vite 启动及前后端登录联调的实测记录，现有记录无法确认这些操作的最终结果。
+
+### Phase 2-1：本地开发环境准备（已完成 ✅）
 - ✅ JDK 17.0.12 — 已存在，符合源码要求
 - ✅ Maven 3.9.11 — 通过 IntelliJ IDEA 内置 Maven 添加到 PATH
 - ✅ Node.js 24.16.0 — 已存在
@@ -17,19 +25,29 @@
 - ✅ Git — 已存在
 - ✅ IntelliJ IDEA 2026.1 — 已存在
 
-### 环境变量配置结果
+#### 环境变量配置结果
 - `JAVA_HOME = C:\Program Files\Java\jdk-17` ✅（已存在）
 - Maven PATH 追加：`C:\Program Files\JetBrains\IntelliJ IDEA 2026.1\plugins\maven\lib\maven3\bin` ✅（新增）
 
-测试情况：
-- 知识库为静态文档，无需测试
-- 文档路径验证通过
+#### 工具链验证
 - `mvn -version` 验证通过（输出 Maven 3.9.11 / JDK 17.0.12）
 - `java -version` 验证通过（17.0.12）
 - `node -v` 验证通过（24.16.0）
 - `pnpm -v` 验证通过（12.18.0）
 - `docker --version` 验证通过（29.9.3）
 - `mysql --version` 验证通过（8.0.45）
+
+### Phase 2-2：数据库与 Redis 初始化（已完成 ✅ 2026-11-15）
+- ✅ MySQL 8.0.45 连接验证 — root@localhost 可连接，实际密码已确认
+- ✅ 数据库 `yshop-crm-open-source` 已存在，90 张表（含 16 张 CRM 业务表）
+- ✅ 全量 SQL 已导入 — 表结构与示例数据就绪
+- ✅ 增量索引已执行 — 7 张 CRM 表共 13 个组合索引
+- ✅ `application-local.yaml` 本地 MySQL 凭据已配置；具体值不记录在知识库中
+- ✅ Redis 6.2.24 已通过 Docker 启动（容器 `yshop-redis`）
+- ✅ Redis 连接验证 — PING → PONG，端口 6379，无密码
+- ✅ Spring Boot 配置一致性确认 — MySQL 和 Redis 连接参数与环境一致
+
+#### 实际验证
 - **数据库验证**：
   - ✅ `mysql -u root -p` 连接成功（实际密码已确认）
   - ✅ `SHOW DATABASES` — `yshop-crm-open-source` 存在
@@ -44,17 +62,9 @@
   - ✅ `application-local.yaml` 本地 MySQL 凭据已配置（不记录具体值）
   - ✅ `application-local.yaml` Redis 配置与环境一致（host=127.0.0.1:6379, db=0）
 
-### Phase 3: 数据库与 Redis 初始化（已完成 ✅ 2026-11-15）
-- ✅ MySQL 8.0.45 连接验证 — root@localhost 可连接，实际密码已确认
-- ✅ 数据库 `yshop-crm-open-source` 已存在，90 张表（含 16 张 CRM 业务表）
-- ✅ 全量 SQL 已导入 — 表结构与示例数据就绪
-- ✅ 增量索引已执行 — 7 张 CRM 表共 13 个组合索引
-- ✅ `application-local.yaml` 本地 MySQL 凭据已配置；具体值不记录在知识库中
-- ✅ Redis 6.2.24 已通过 Docker 启动（容器 `yshop-redis`）
-- ✅ Redis 连接验证 — PING → PONG，端口 6379，无密码
-- ✅ Spring Boot 配置一致性确认 — MySQL 和 Redis 连接参数与环境一致
+验证依据见 [2026-11-15 启动验证报告](../development/startup-verification.md)。
 
-### Phase 4: 后端构建与启动（已完成 ✅ 2026-12-01）
+### Phase 2-3：后端构建与启动（已完成 ✅ 2026-12-01）
 - ✅ Java 17.0.12；Maven 3.9.11，Maven 使用 Java 17.0.12
 - ✅ `mvn help:evaluate -Dexpression=maven.compiler.source` 输出 `17`
 - ✅ `mvn -pl yshop-server -am validate`：41 个 reactor 项目成功
@@ -66,16 +76,28 @@
 - ✅ 学习者反馈 Windows 文件目录为 `D:/workspace/yshop-data/file/` 且目录已创建
 - ⚠️ 构建跳过测试；前端登录流程和其它业务接口尚未验证
 
-### 后续待验证事项（阶段 3～4）
+验证依据见 [2026-12-01 启动验证报告](../development/startup-verification.md)及[后端启动指导日志](../session-logs/2026-12-01-后端启动指导.md)。
+
+### Phase 2-4：启动并验证 YShop CRM Vue 前端（已完成）
+
+- **阶段目标**：准备前端依赖，启动 Vite 开发服务器，验证页面访问及前后端登录联调。
+- **阶段状态**：按学习者明确指定登记为已完成。实际验证范围见下文。
+- **环境与启动入口**：核对了 `yshop-crm-vue/` 的工具链要求和 `pnpm dev` 启动脚本，确认 Vite 配置端口为 `80`，后端 `local` 配置端口为 `48081`。端口配置来自文件核对。
+- **安装问题与处理**：2026-12-10，AI 实测原 pnpm 为 `12.18.0`。学习者反馈 `ERR_PNPM_BROKEN_LOCKFILE`，该版本期望 `9.x` 格式，仓库锁文件为 `6.0`。学习者在 `package.json` 固定 `pnpm@8.15.9` 后，冻结安装通过格式检查并报 `ERR_PNPM_OUTDATED_LOCKFILE`。AI 比对依赖声明，确认锁文件缺少合同打印依赖 `vue3-print-nb`。
+- **锁文件同步实测**：2026-12-11，学习者执行 `pnpm install --lockfile-only --no-frozen-lockfile` 成功。AI 核对锁文件仍为 `6.0` 格式，新增 `vue3-print-nb` 的直接依赖声明和 `0.1.4` 解析条目。检查时项目尚无 `node_modules/`，下载的包可进入 pnpm 共享存储。
+- **连接方式与端口检查**：静态核对确认 `pnpm dev` 下浏览器直连 `http://localhost:48081/admin-api`，Vite 代理处于注释状态。`pnpm dev-server` 使用外部后端。2026-12-11 执行 `netstat -ano` 检查时，`48081` 无 TCP 监听。
+- **缺少实测记录**：冻结安装成功和 `node_modules/` 生成、Vite 启动和浏览器打开页面、实际 API 请求与跨域响应、验证码及登录后的菜单均待核实。
+
+关联会话日志：
+
+- [2026-12-10 前端环境与启动记录查询](../session-logs/2026-12-10-02-前端环境与启动记录查询.md)
+- [2026-12-10 前端 pnpm 锁文件兼容性分析](../session-logs/2026-12-10-03-前端pnpm锁文件兼容性分析.md)（含 2026-12-11 锁文件同步复查）
+- [2026-12-11 前后端连接方式核对](../session-logs/2026-12-11-01-前后端连接方式核对.md)
+
+## 其他后续待验证事项
+
 - 支付回调、定时任务执行效果及其它运行期业务行为尚未验证。
-- 部分带 `2`、`3` 后缀的前端页面是否仍有使用场景，静态菜单检查见 `frontend/module-list.md`；运行期入口未验证。
-- Task 5 的前端依赖安装、前端启动及登录联调待验证。
-
-### 当前任务编号约定
-
-- Task 0～Task 4：按当前启动流程安排已完成。
-- Task 5 正在准备前端依赖。前端锁文件已同步，2026-12-11 核对其新增条目为 `vue3-print-nb@0.1.4`。
-- 旧计划与现行任务的编号对应见[历史启动计划第 11 节](../development/startup-plan.md#11-后续任务规划历史编号)。2026-12-01 的[后端启动指导日志](../session-logs/2026-12-01-后端启动指导.md)原文使用 Task 4，与现行后端任务编号一致。
+- 部分带 `2`、`3` 后缀的前端页面是否仍有使用场景，静态菜单检查见[前端模块清单](../frontend/module-list.md)，运行期入口未验证。
 
 更新频率：阶段性更新
 

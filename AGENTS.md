@@ -27,9 +27,9 @@
 | Bug 定位和修复 | 按结构和模块定位入口 → 按问题查 `ai-context/backend/api-inventory.md`、`ai-context/frontend/page-api-mapping.md` 或相关专题的已知问题和验证记录 → 定向核对实际调用链。 |
 | 性能优化 | `ai-context/03-architecture.md` → `ai-context/backend/database-tables.md` 或 `ai-context/frontend/page-api-mapping.md` → 受影响代码和实际性能证据。 |
 | 代码审查 | 先看变更和本文件，再查涉及的架构、前后端契约及 `ai-context/testing/existing-tests.md`，按风险扩大范围。 |
-| 项目应用启动、配置或联调 | `ai-context/memory-bank/activeContext.md` → `ai-context/development/startup-guide.md` → `ai-context/development/startup-verification.md`。遇到环境差异时再查技术上下文或历史审计。 |
+| 项目应用启动、配置或联调 | `ai-context/memory-bank/progress.md` → `ai-context/memory-bank/activeContext.md` → `ai-context/development/startup-guide.md`。核对既有验证时查启动验证报告和相关会话日志，遇到环境差异时再查技术上下文或历史审计。 |
 | Codex/Cline 规则迁移或 CLI 配置审查 | `ai-context/README.md` 的开发规范、决策与会话记录 → 按需读取迁移报告、首次会话验收或 CLI 配置审查。验收分别记录启动指令可见性、CLI 原生规则发现与注入、受信任项目的配置加载结果。 |
-| 历史任务恢复 | `ai-context/memory-bank/activeContext.md` → `ai-context/memory-bank/progress.md` → 按需读取 `ai-context/memory-bank/decisions.md` 及相关专题或会话记录。先确认任务编号、已完成事项和下一步。 |
+| 历史任务恢复 | `ai-context/memory-bank/progress.md` → `ai-context/memory-bank/activeContext.md` → 按需读取 `ai-context/memory-bank/decisions.md` 及相关专题或会话记录。先确认正式阶段、已完成事项和待验证内容。 |
 | 长期上下文更新 | 先读 `ai-context/README.md` 的维护说明，再查看本次受影响的专题和记忆条目及其证据。 |
 
 ## 长期上下文维护
@@ -37,6 +37,13 @@
 - 稳定背景和设计模式分别查 `ai-context/01-project-overview.md`、`ai-context/03-architecture.md`。在 `ai-context/memory-bank/activeContext.md` 维护当前状态和下一步，在 `ai-context/memory-bank/progress.md` 维护里程碑及待办，在 `ai-context/memory-bank/techContext.md` 维护技术环境和验证日期，在 `ai-context/memory-bank/decisions.md` 维护已确认的长期决策。已知问题和可复用解法写入对应专题，单次过程留在会话记录。
 - 会话收尾时定向检查知识库和项目进度。只有出现可复用发现、重要架构或决策变动、问题解法、验证证据或进度变化时，才更新对应长期文档。保留有效历史并避免重复。区分 AI 实际验证、学习者亲自实测或反馈、源码或配置推断、待验证及未完成事项。以现行源码、相关配置和带日期的验证证据核对冲突。正式决策须经学习者确认，决策替代时保留原条目并记录理由。
 - 新增、删除、移动或重命名知识文档，或改变索引中的用途和状态时，定向检查并同步 `ai-context/README.md`。完成后端或前端启动验证、前后端联调、整体启动流程等重要阶段时做完整审计。日常可每完成 5～10 个任务或每月轻量复查，先到者为准。
+
+### 正式阶段管理
+
+- `ai-context/memory-bank/progress.md` 是正式任务编号、阶段划分和实际执行进度的唯一权威来源。正式阶段统一使用 `Phase`，可包含 `Phase 2-1`、`Phase 2-2` 等子阶段。
+- `ai-context/development/` 中的教程使用独立的「教程」编号。教程步骤和顺序仅供参考，不能作为正式阶段安排或已完成工作的依据。`ai-context/session-logs/` 保留历史会话原文，可在顶部补充所属阶段用于导航。
+- 完成记录须注明实际执行或验证依据。学习者指定的阶段状态与验证结果分别记录，证据缺口保留为待验证。
+- 新增正式开发任务、调整阶段体系或扩大开发范围须经学习者授权。调整阶段编号时同步检查长期上下文、文档索引及相关引用。
 
 ### 会话记录
 

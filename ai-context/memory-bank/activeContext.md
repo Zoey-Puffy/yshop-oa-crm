@@ -1,20 +1,25 @@
 # 当前开发状态
 
-AI 知识库已建立，12 份文档已就绪。本地开发环境已准备完毕。数据库和 Redis 已初始化完成。
+AI 知识库已建立，本地开发环境已准备，数据库、Redis 和后端已有运行证据。以下为已记录的阶段快照，正式阶段划分、完成状态及实际进度以[项目进度](progress.md)为准。
 
 ## 当前模块
 
 - 知识库位于 `ai-context/` 目录
 - 入口文件：`ai-context/README.md`
 
-## 已完成
+## 阶段快照
 
-### 第一阶段：AI 知识库创建（已完成 ✅）
+### Phase 1：AI 知识库（已完成）
 1. AI 知识库 12 份文档全部创建完成
 2. 接口清单章节顺序已修复
 3. README 路径错误已修正
 
-### 第二阶段：本地开发环境准备（已完成 ✅）
+### Phase 2：本地开发环境搭建与运行验证（待整体验收）
+
+#### Phase 2-1：本地开发环境准备（已完成 ✅）
+
+下表为环境准备时的记录。前端项目后来固定使用 `pnpm@8.15.9`。
+
 | 软件 | 版本 | 状态 |
 |------|------|------|
 | JDK | 17.0.12 | ✅ 已存在 |
@@ -26,11 +31,11 @@ AI 知识库已建立，12 份文档已就绪。本地开发环境已准备完�
 | Docker Desktop | 29.9.3 | ✅ 已存在，Engine 运行中 |
 | IntelliJ IDEA | 2026.1 | ✅ 已存在 |
 
-### 环境变量配置
+环境变量配置：
 - `JAVA_HOME = C:\\Program Files\\Java\\jdk-17` ✅
 - Maven bin 目录已追加到用户 PATH ✅
 
-### 第三阶段：数据库与 Redis 初始化（已完成 ✅ 2026-11-15）
+#### Phase 2-2：数据库与 Redis 初始化（已完成 ✅ 2026-11-15）
 | 项目 | 状态 |
 |------|------|
 | MySQL 连接验证 | ✅ 8.0.45，root@localhost 可连接 |
@@ -42,7 +47,7 @@ AI 知识库已建立，12 份文档已就绪。本地开发环境已准备完�
 | Redis 连接验证 | ✅ PING → PONG |
 | Spring Boot 配置一致性 | ✅ MySQL 和 Redis 配置均与环境一致 |
 
-### 第四阶段：后端构建与启动（已完成 ✅ 2026-12-01）
+#### Phase 2-3：后端构建与启动（已完成 ✅ 2026-12-01）
 
 - ✅ Java 17.0.12；Maven 3.9.11，Maven 使用 JDK 17.0.12
 - ✅ Maven 有效 compiler source 为 17；41 个 reactor 项目 validate 成功
@@ -53,15 +58,15 @@ AI 知识库已建立，12 份文档已就绪。本地开发环境已准备完�
 - ✅ Swagger UI `http://localhost:48081/swagger-ui` 打开成功，HTTP 200
 - ✅ 学习者反馈 `yshop.file-path` 指向 `D:/workspace/yshop-data/file/`，对应目录已创建
 
-## 当前进度
+具体结果见 [2026-12-01 启动验证报告](../development/startup-verification.md)。
 
-- Task 0～Task 4：按当前任务约定已完成。后端构建与启动的具体验证结果见 `development/startup-verification.md`；该记录日期为 2026-12-01，不代表本次重新验证。
-- Task 5 已同步前端锁文件。2026-12-11 核对锁文件仍为 `6.0` 格式，已记录 `vue3-print-nb@0.1.4`，项目 `node_modules` 待冻结安装生成。
-- 前端启动和前后端登录流程尚未执行。
+#### Phase 2-4：启动并验证 YShop CRM Vue 前端（已完成）
 
-## 下一步
+学习者明确确认阶段完成。2026-12-11 核对锁文件仍为 `6.0` 格式，已补齐 `vue3-print-nb@0.1.4`，并核对了默认的本地后端直连配置。实测覆盖及证据见[项目进度](progress.md)。
 
-Task 5 下一步是在 `yshop-crm-vue/` 下执行 `pnpm install --frozen-lockfile`，验证依赖实际安装，再按 `development/startup-guide.md` 逐步启动前端并验证登录联调。
+## 待补验收记录
+
+冻结安装和项目 `node_modules/` 生成、Vite 启动、页面访问及登录联调仍缺少实测记录，Phase 2 整体验收待补。操作方法可查阅[启动参考指南](../development/startup-guide.md)。
 
 ## 注意事项
 

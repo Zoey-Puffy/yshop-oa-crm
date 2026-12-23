@@ -8,9 +8,9 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 
 ## 当前启动状态
 
-- Task 0～Task 4：按当前任务约定已完成；后端构建、启动及 Swagger 访问有 2026-12-01 验证记录。
-- Task 5 已同步前端锁文件，依赖安装待验证。
-- 前端启动及前后端登录联调尚未验证。历史启动计划曾使用不同的 Task 编号，详见 [启动方案](development/startup-plan.md)；历史记录保留其原始编号。
+- Phase 1「AI 知识库」已完成。Phase 2「本地开发环境搭建与运行验证」待整体验收。
+- Phase 2-1 至 Phase 2-3 已完成，2026-12-01 留有后端构建、启动及 Swagger 访问的验证记录。
+- Phase 2-4「启动并验证 YShop CRM Vue 前端」按学习者确认标为已完成。锁文件已同步，冻结安装、Vite 启动和登录联调仍缺实测记录。阶段详情以[正式阶段与开发进度](memory-bank/progress.md)为准。
 
 ## 文档索引
 
@@ -38,14 +38,14 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [frontend/module-list.md](frontend/module-list.md) | 前端结构、路由生成、菜单与权限、CRM 页面状态 |
 | [frontend/page-api-mapping.md](frontend/page-api-mapping.md) | 页面、API 方法与后端接口映射；静态映射结论，修改页面或调用时需对照源码复核 |
 
-### 环境配置、启动与验证
+### 开发参考资料与历史验证
 
 | 文档 | 用途 |
 |------|------|
-| [development/startup-guide.md](development/startup-guide.md) | 本地后端与前端操作指导；后端历史实测与前端未实测状态分开标明 |
-| [development/startup-verification.md](development/startup-verification.md) | 2026-11-15 数据库/Redis及 2026-12-01 后端构建启动的历史验证依据；不是当前环境复验 |
-| [development/startup-plan.md](development/startup-plan.md) | 2026-11-12 制定的历史环境方案；安装状态、任务编号及步骤不代表当前状态 |
-| [development/startup-audit.md](development/startup-audit.md) | 基于源码与配置的静态启动审计；其中指南问题清单对应旧版本，不能视作当前运行验证 |
+| [development/startup-guide.md](development/startup-guide.md) | 本地后端与前端的启动参考教程 |
+| [development/startup-verification.md](development/startup-verification.md) | 2026-11-15 数据库与 Redis、2026-12-01 后端构建与启动的历史实测证据 |
+| [development/startup-plan.md](development/startup-plan.md) | 已废弃的 2026-11-12 启动方案，保留历史教程及其独立编号 |
+| [development/startup-audit.md](development/startup-audit.md) | 2026-11-12 的静态启动审计，配置分析与建议供历史参考 |
 
 ### 测试与验证
 
@@ -62,7 +62,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [../.clinerules/01-backend.md](../.clinerules/01-backend.md) | Java、XML、Maven 后端开发规则 |
 | [../.clinerules/02-session-logging.md](../.clinerules/02-session-logging.md) | Cline 与 Codex 共用的会话记录内容、每日编号、冲突处理及创建后验证规则 |
 | [Codex 规则与上下文迁移](session-logs/2026-12-09-Codex规则与上下文迁移.md) | 规则映射、共享知识库复用及迁移时的静态验证 |
-| [Codex 规则迁移后首次会话验收](session-logs/2026-12-09-Codex规则迁移后首次会话验收.md) | 启动指令可见性、按需读取及 Task 5 恢复结果 |
+| [Codex 规则迁移后首次会话验收](session-logs/2026-12-09-Codex规则迁移后首次会话验收.md) | 启动指令可见性、按需读取及 Phase 2-4 历史任务恢复验收 |
 | [Codex 项目配置只读兼容性审查](session-logs/2026-12-09-Codex项目配置只读兼容性审查.md) | 0.172.0 配置兼容性、项目层过滤和主目录故障实测 |
 | [Codex 迁移收尾与复验](session-logs/2026-12-09-Codex迁移收尾与复验.md) | 获准调整、严格配置加载及原生规则发现的复验证据 |
 | [Codex 迁移正常用户环境最终验收](session-logs/2026-12-09-Codex迁移正常用户环境最终验收.md) | 正常 Windows 会话的配置加载、模型回复和权限验收 |
@@ -71,16 +71,17 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [前端环境与启动记录查询](session-logs/2026-12-10-02-前端环境与启动记录查询.md) | 前端工具链、前后端端口及历史启动问题的文档核对 |
 | [前端 pnpm 锁文件兼容性分析](session-logs/2026-12-10-03-前端pnpm锁文件兼容性分析.md) | 前端冻结安装报错、pnpm 版本和锁文件格式核对 |
 | [前后端连接方式核对](session-logs/2026-12-11-01-前后端连接方式核对.md) | 本地直连方式、启动脚本对应的后端地址及监听状态 |
+| [任务编号统一与进度文档整理](session-logs/2026-12-23-01-任务编号统一与进度文档整理.md) | 正式阶段调整、前端证据整理和文档一致性验证 |
 | [memory-bank/decisions.md](memory-bank/decisions.md) | 经确认的长期开发、环境与协作决策及其依据；AI 建议或未确认选择不作为正式决定 |
 
 ### 当前任务进度与长期上下文
 
 | 文档 | 用途 |
 |------|------|
-| [memory-bank/activeContext.md](memory-bank/activeContext.md) | 当前阶段、已完成事项和下一步工作；快速了解当前状态 |
-| [memory-bank/progress.md](memory-bank/progress.md) | 阶段性进度和已完成任务记录 |
+| [memory-bank/activeContext.md](memory-bank/activeContext.md) | 当前阶段快照、环境和待补验收记录 |
+| [memory-bank/progress.md](memory-bank/progress.md) | 正式任务编号、阶段划分和实际执行进度的唯一权威来源 |
 | [memory-bank/techContext.md](memory-bank/techContext.md) | 已记录的工具版本、环境和技术上下文；环境状态应注意验证日期 |
-| [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | 2026-12-01 后端 Task 4 的启动指导与验证记录，日志编号与现行编号一致 |
+| [session-logs/2026-12-01-后端启动指导.md](session-logs/2026-12-01-后端启动指导.md) | Phase 2-3 的后端启动指导与验证记录，原始历史编号见日志 |
 | [session-logs/2026-12-07-知识库规则审计.md](session-logs/2026-12-07-知识库规则审计.md) | 本次知识库与规则审计记录 |
 | [session-logs/2026-12-07-专题文档质量整理.md](session-logs/2026-12-07-专题文档质量整理.md) | 本次专题文档审计、整理范围和验证记录 |
 | [session-logs/2026-12-07-memory-bank决策记录初始化.md](session-logs/2026-12-07-memory-bank决策记录初始化.md) | 本次决策候选审查、确认过程和文件初始化记录 |
@@ -92,15 +93,15 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | 初次了解项目或架构 | 本 README、`01-project-overview.md`、`02-project-structure.md`、`03-architecture.md` |
 | 修改后端接口或业务 | `backend/module-list.md`、`backend/api-inventory.md`，再按需阅读 `backend/core-business-flow.md` 与 `backend/database-tables.md` |
 | 修改前端页面或 API 调用 | `frontend/module-list.md`、`frontend/page-api-mapping.md`，必要时对照 `backend/api-inventory.md` |
-| 启动或验证项目 | `memory-bank/activeContext.md`、`development/startup-guide.md`、`development/startup-verification.md`；方案或环境静态问题另查 `startup-plan.md`、`startup-audit.md` |
+| 启动或验证项目 | 先查 `memory-bank/progress.md` 和 `memory-bank/activeContext.md`，操作参考 `development/startup-guide.md`，实测证据查 `development/startup-verification.md` 和相关会话日志 |
 | 编写后端测试 | `testing/existing-tests.md`，并查看相关模块实现 |
 | 理解开发过程、当前决策 | `memory-bank/progress.md`、`memory-bank/decisions.md`、相关 Session Log |
 
 ## 文档职责与维护
 
 - README：负责导航、索引、适用场景和重要状态，不复制专题文档中的详细技术内容。
-- `startup-guide.md`：负责如何操作；`startup-verification.md`：负责实际命令、证据、验证者与验证状态；`startup-audit.md` 和 `startup-plan.md` 分别记录静态审计与方案，不应当作已执行证据。
-- memory-bank：维护当前状态、阶段进度、技术上下文和重要决策；Session Log 记录每次会话实际过程及结果。
+- `development/` 保存参考资料。启动指南提供操作方法，启动验证报告保存历史实测证据，静态审计与旧方案供回顾。
+- `memory-bank/progress.md` 管理正式阶段和实际进度，其他长期上下文提供状态摘要、技术背景与决策。`session-logs/` 保留历史会话过程、证据及原文，阶段管理约定见[项目规则](../AGENTS.md#正式阶段管理)。
 - 在知识库文件新增、删除、移动、重命名或内容变化后，定向检查并同步本 README 的路径、用途和状态；若项目进度变化，同步更新相关 memory-bank 文档。
 - 每次会话结束时生成 Session Log，并判断是否需更新相关知识文档；无需每次全量扫描。
 - 后端/前端启动验证、前后端联调或整体启动流程等重要阶段结束时进行完整审计；平时建议每完成 5～10 个任务或每月轻量复查一次，采用先到者即可。
@@ -109,6 +110,5 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 ## 重要状态说明
 
 - 2026-12-01 的后端构建、Spring Boot 启动及 Swagger HTTP 200 有验证记录；详细依据见启动验证报告。该记录不代表本次重新验证。
-- Task 5 已完成前端锁文件同步，依赖安装、前端启动及登录联调待验证。
 - `memory-bank/decisions.md` 已记录经确认的项目协作约定和本机开发环境决策；具体日期未能确认的条目明确标注，不推定日期。
 - 启动指南记录的操作命令供后续执行参考；执行前应检查本机当前环境和敏感配置，不将文档中的历史反馈当作当前机器状态。

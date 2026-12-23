@@ -1,5 +1,7 @@
 # 项目启动指南
 
+> **文档定位：历史参考教程。** 本指南用于查阅启动方法，步骤和顺序可按本机情况选用。正式阶段及实际执行进度以[项目进度](../memory-bank/progress.md)为准，已验证结果以有日期的报告和会话日志为依据。
+
 > 依据：`README.md`、`yshop-crm/pom.xml`、`yshop-crm/yshop-server/src/main/resources/application*.yaml`、`yshop-crm-vue/package.json`、`yshop-crm-vue/.env*`、`yshop-crm/script/` 下的部署文件。
 > 配置中的账号、密码、密钥均**不在本文档中记录**，启动前请在本地自行核对配置。
 
@@ -61,8 +63,8 @@
 - `yshop.file-path`（文件与二维码保存目录；Windows 本机已设为 `D:/workspace/yshop-data/file/`，目录由学习者创建）
 - `yshop.tencent-lbs-key`（地图服务密钥，属于第三方密钥）
 
-> **历史验证记录**：本机 MySQL 凭据在 2026-12-01 的 Task 4 中可连接目标数据库；具体凭据不记录在知识库中。该记录不代表当前复验。
-> Redis 的 host=127.0.0.1、port=6379、database=0、无密码在 2026-12-01 的 Task 4 中通过 `PING` 验证；启动前仍应核对当前运行环境。
+> **历史验证记录**：2026-12-01 后端启动验收时，本机 MySQL 凭据可连接目标数据库；具体凭据不记录在知识库中。该记录不代表当前复验。
+> 同次后端启动验收中，Redis 的 host=127.0.0.1、port=6379、database=0、无密码通过 `PING` 验证；启动前仍应核对当前运行环境。
 
 > ⚠ 以上配置文件中已存在数据库、微信、钉钉、企业微信、地图等密钥。**不要把真实密钥提交到版本库**，建议通过本地未跟踪的配置或环境变量覆盖。
 
@@ -76,7 +78,7 @@ mvn clean install package "-Dmaven.test.skip=true"
 
 `clean` 清除旧构建产物，`install` 按 Maven reactor 顺序构建并安装模块到本地仓库，`package` 打包；`-Dmaven.test.skip=true` 跳过测试执行及测试编译。成功时应得到 `yshop-server/target/yshop-server.jar`。
 
-Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am validate` 识别 41 个 reactor 项目并成功；上述构建反馈 `BUILD SUCCESS`。产物存在，大小 191,927,624 字节（约 183 MiB）。验证日期为 2026-12-01，不代表当前环境复验。
+后端构建实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am validate` 识别 41 个 reactor 项目并成功；上述构建反馈 `BUILD SUCCESS`。产物存在，大小 191,927,624 字节（约 183 MiB）。验证日期为 2026-12-01，不代表当前环境复验。
 
 ### 2.4 启动后端（2026-12-01 实测成功）
 
@@ -88,7 +90,7 @@ Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am va
   Set-Location 'D:\workspace\yshop-oa-crm\yshop-crm\yshop-server\target'
   java -jar .\yshop-server.jar --spring.profiles.active=local
   ```
-  jar 路径为 `yshop-crm/yshop-server/target/yshop-server.jar`。历史记录确认 Task 4 使用 `local` Profile 启动成功，Tomcat 监听 HTTP 48081（2026-12-01）；保持前台窗口以查看日志。
+  jar 路径为 `yshop-crm/yshop-server/target/yshop-server.jar`。历史记录确认后端使用 `local` Profile 启动成功，Tomcat 监听 HTTP 48081（2026-12-01）；保持前台窗口以查看日志。
 - 启动后可检查 Swagger UI `/swagger-ui` 和 OpenAPI JSON `/v3/api-docs`。Druid、Actuator、Spring Boot Admin 等端点是否可用取决于实际 profile 配置。
 
 ### 2.5 Docker 部署（文件已确认，未实际执行）
@@ -109,7 +111,7 @@ Task 4 实测：Maven 3.9.11、Maven Java 17.0.12；`mvn -pl yshop-server -am va
 
 ## 3. 前端启动
 
-本节是现行 Task 5（启动并验证 Vue 前端）的操作指引。前端锁文件已同步，依赖安装、前端启动和登录联调仍待验证。
+本节提供安装依赖、启动 Vue 前端及登录联调的操作参考。已执行的工作和仍缺实测记录的项目见[项目进度](../memory-bank/progress.md)。
 
 ### 3.1 安装依赖（待验证）
 
@@ -175,7 +177,7 @@ pnpm dev
 
 ### 3.6 前端与后端配置说明
 
-- 后端 Swagger：访问 `http://localhost:48081/swagger-ui`。Task 4 于 2026-12-01 实测 HTTP 200。
+- 后端 Swagger：访问 `http://localhost:48081/swagger-ui`。2026-12-01 后端启动验收时实测 HTTP 200。
 - 前端地址：当前配置记录的 Vite 端口为 80；实际启动后以 Vite 输出地址为准。
 - 验证码：后端 `application-local.yaml` 记录为关闭，前端 `.env.local` 的 `VITE_APP_CAPTCHA_ENABLE` 记录为开启；其对登录流程的影响尚未实测。
 

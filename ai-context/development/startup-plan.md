@@ -1,8 +1,9 @@
 # YShop CRM 本地启动环境配置方案
 
+> **文档定位：已废弃，仅保留历史参考价值。** 这份早期教程的环境假设和执行顺序已有变化，其中 Maven 打包后启动 JAR 的流程与现行本地开发约定不同。正式任务及实际进度以[项目进度](../memory-bank/progress.md)为准，操作方法参见[启动指南](startup-guide.md)。
+>
 > 版本：1.0
 > 创建日期：2026-11-12
-> 状态：历史方案（2026-11-12 制定）；部分事项已由后续任务完成，当前验证状态见 `startup-verification.md` 和 memory-bank。本文保留当时方案，环境版本、安装状态、任务编号及操作步骤不应直接视为当前状态。
 
 ---
 
@@ -18,13 +19,13 @@
 8. [本地环境与 Docker 环境的切换](#8-本地环境与-docker-环境的切换)
 9. [执行顺序总表](#9-执行顺序总表)
 10. [需要你确认的决策](#10-需要你确认的决策)
-11. [后续任务规划（历史编号）](#11-后续任务规划历史编号)
+11. [历史教程安排](#11-历史教程安排)
 
 ---
 
 ## 1. 环境现状总览
 
-### 1.1 已安装软件（Task 2 确认）
+### 1.1 已安装软件（教程 2 的环境快照）
 
 | 软件 | 版本 | 状态 |
 |------|------|------|
@@ -465,12 +466,11 @@ Docker → Redis 6（yshop-redis 容器）
 
 ---
 
-## 11. 后续任务规划（历史编号）
+## 11. 历史教程安排
 
-> 本节保留 2026-11-12 制定方案时的任务编号。按工作内容对照，旧 Task 5（后端编译与启动）对应现行 Task 4，旧 Task 6（前端启动与流程验证）对应现行 Task 5。
-> 当前任务编号和进度见 [当前开发状态](../memory-bank/activeContext.md) 和 [项目进度](../memory-bank/progress.md)。
+> 本节保留 2026-11-12 的教程主题和顺序。「教程」编号独立使用，实际阶段与进度见[项目进度](../memory-bank/progress.md)。
 
-### Task 2：安装缺失软件并配置环境
+### 教程 2：安装缺失软件并配置环境
 
 1. 安装 Maven 3.9.x（手动下载或包管理器）
 2. 配置 `MAVEN_HOME` 和 `PATH` 环境变量
@@ -479,7 +479,7 @@ Docker → Redis 6（yshop-redis 容器）
 5. 验证所有软件版本
 6. 更新 `memory-bank/decisions.md`
 
-### Task 3：Docker Redis 启动与数据库初始化
+### 教程 3：Docker Redis 启动与数据库初始化
 
 1. 启动 Docker Desktop
 2. 执行 `docker run` 启动 Redis 6 容器
@@ -488,20 +488,20 @@ Docker → Redis 6（yshop-redis 容器）
 5. 执行增量索引脚本
 6. 验证初始化结果
 
-### Task 4：修改本地配置文件
+### 教程 4：修改本地配置文件
 
 1. 修改 `application-local.yaml` 中 MySQL 密码和 `yshop.file-path`
 2. 创建文件存储目录
 3. 更新 `.gitignore` 确保 `yshop-data/` 不被提交
 
-### Task 5：编译后端并启动
+### 教程 5：编译后端并启动
 
 1. 执行 `mvn clean install package -Dmaven.test.skip=true`
 2. 解决编译错误（如有）
 3. 启动 Spring Boot 后端
 4. 验证 Swagger 文档和 Redis 连通性
 
-### Task 6：启动前端并验证全流程
+### 教程 6：启动前端并验证全流程
 
 1. 执行 `pnpm install`
 2. 启动前端 `pnpm dev`
