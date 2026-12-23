@@ -64,6 +64,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [REQ-002 中文需求文档](requirements/REQ-002/需求文档-CN.md) · [测试数据](requirements/REQ-002/测试数据.md) | Phase 3-5 本人合同 Excel 导出的筛选、授权、行列口径、容量边界、验收条件和测试数据 |
 | [REQ-003 中文需求文档](requirements/REQ-003/需求文档-CN.md) · [测试数据](requirements/REQ-003/测试数据.md) | Phase 3-6 本人线索转新客户的表单、授权、历史兼容、转换一致性、验收条件和测试数据 |
 | [REQ-001 日文機能仕様書](requirements/REQ-001/機能仕様書-JP.md) | Phase 3-7 商机逾期跟进清单的日文规格、验收条件和完整测试数据 |
+| [REQ-002 日文機能仕様書](requirements/REQ-002/機能仕様書-JP.md) | Phase 3-7 本人合同 Excel 导出的日文规格、验收条件和完整测试数据 |
 
 ### 开发规范、决策与会话记录
 
@@ -110,6 +111,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | 设计或验收 REQ-002 按筛选条件导出我的合同 | [中文需求文档](requirements/REQ-002/需求文档-CN.md) → [测试数据](requirements/REQ-002/测试数据.md) |
 | 设计或验收 REQ-003 将本人线索转为新客户 | [中文需求文档](requirements/REQ-003/需求文档-CN.md) → [测试数据](requirements/REQ-003/测试数据.md) |
 | 用日文评审或验收 REQ-001 商机逾期跟进清单 | [日文機能仕様書](requirements/REQ-001/機能仕様書-JP.md)，含测试数据和中日术语对应 |
+| 用日文评审或验收 REQ-002 本人合同 Excel 导出 | [日文機能仕様書](requirements/REQ-002/機能仕様書-JP.md)，含测试数据和中日术语对应 |
 | 修改后端接口或业务 | `backend/module-list.md`、`backend/api-inventory.md`，再按需阅读 `backend/core-business-flow.md` 与 `backend/database-tables.md` |
 | 修改前端页面或 API 调用 | `frontend/module-list.md`、`frontend/page-api-mapping.md`，必要时对照 `backend/api-inventory.md` |
 | 启动或验证项目 | 先查 `memory-bank/progress.md` 和 `memory-bank/activeContext.md`，操作参考 `development/startup-guide.md`，实测证据查 `development/startup-verification.md` 和相关会话日志 |
