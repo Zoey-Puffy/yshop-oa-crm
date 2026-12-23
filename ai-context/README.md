@@ -60,6 +60,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | [requirements/00-项目业务现状分析.md](requirements/00-项目业务现状分析.md) | Phase 3-1 对 CRM 主线、前后端契约、权限和测试的核查，含客户成员迁移与在线回款的现行源码依据 |
 | [requirements/01-候选需求与优先级.md](requirements/01-候选需求与优先级.md) | Phase 3-2 的六项候选、源码依据、相对比较及学习者确认的三项独立实践 |
 | [requirements/02-需求确认清单.md](requirements/02-需求确认清单.md) | Phase 3-3 已确认的三项需求编号、冻结范围、现状依据与业务规则 |
+| [requirements/03-需求质量审查报告.md](requirements/03-需求质量审查报告.md) | Phase 3-8 初审问题、授权修订方案与备选、1.1 版追溯矩阵及技术设计准入复审 |
 | [REQ-001 中文需求文档](requirements/REQ-001/需求文档-CN.md) · [测试数据](requirements/REQ-001/测试数据.md) | Phase 3-4 商机逾期跟进清单的业务规则、页面与权限、验收条件和可重复构造的测试数据 |
 | [REQ-002 中文需求文档](requirements/REQ-002/需求文档-CN.md) · [测试数据](requirements/REQ-002/测试数据.md) | Phase 3-5 本人合同 Excel 导出的筛选、授权、行列口径、容量边界、验收条件和测试数据 |
 | [REQ-003 中文需求文档](requirements/REQ-003/需求文档-CN.md) · [测试数据](requirements/REQ-003/测试数据.md) | Phase 3-6 本人线索转新客户的表单、授权、历史兼容、转换一致性、验收条件和测试数据 |
@@ -108,6 +109,7 @@ YShop CRM 由 Java/Spring Boot 多模块后端和 Vue 3/Vite 管理端组成。C
 | 分析当前 CRM 业务 | `requirements/00-项目业务现状分析.md`，再按对应证据查看业务专题和源码 |
 | 查询 CRM 候选和选题结果 | `requirements/01-候选需求与优先级.md`，需要追溯现状时查 `requirements/00-项目业务现状分析.md` |
 | 核对 CRM 需求边界与确认状态 | `requirements/02-需求确认清单.md` |
+| 核对 CRM 需求开发准备结论及 1.1 版补充规则 | [Phase 3-8 审查与复审报告](requirements/03-需求质量审查报告.md) |
 | 设计或验收 REQ-001 商机逾期跟进清单 | [中文需求文档](requirements/REQ-001/需求文档-CN.md) → [测试数据](requirements/REQ-001/测试数据.md) |
 | 设计或验收 REQ-002 按筛选条件导出我的合同 | [中文需求文档](requirements/REQ-002/需求文档-CN.md) → [测试数据](requirements/REQ-002/测试数据.md) |
 | 设计或验收 REQ-003 将本人线索转为新客户 | [中文需求文档](requirements/REQ-003/需求文档-CN.md) → [测试数据](requirements/REQ-003/测试数据.md) |
